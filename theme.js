@@ -1,0 +1,3 @@
+(()=>{const g=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
+const set=()=>{document.body.style.setProperty('--a',g('color','#8a2b40'));const l=g('mode','dark')=='light';if(document.body.classList.contains('light-theme')!=l)document.body.classList.toggle('light-theme',l)};set();addEventListener('load',set)})();
+;(()=>{if(document.querySelector('.admin-workspace,.tabs')||location.pathname.includes('admin'))return;const n=document.createElement('nav');n.className='tabs';n.innerHTML=[['index','الرئيسية'],['pricing','الأسعار'],['blog','المدونة'],['messages','الرسايل'],['account','حسابي']].map(([u,a])=>`<a href="${u}.html">${a}</a>`).join('');document.body.append(n);document.body.style.paddingBottom='90px'})();

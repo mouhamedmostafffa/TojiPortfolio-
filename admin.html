@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src https://fonts.googleapis.com 'self'; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://bxlkrjpcicgcszzguayy.supabase.co http://localhost:5000; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://bxlkrjpcicgcszzguayy.supabase.co http://localhost:5000; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
     <title>TOJI Admin Studio</title>
     <link rel="stylesheet" href="admin.css?v=24">
-<link rel="stylesheet" href="theme.css"></head>
+<link rel="stylesheet" href="fix.css">
+<link rel="stylesheet" href="dash.css">
+</head>
 <body>
     <main class="admin-shell">
 
@@ -24,27 +26,27 @@
             <div class="actions">
                 <div class="action-group primary-actions">
                     <button id="saveServerBtn" type="button" class="btn-primary">
-                        <span class="btn-icon">☁️</span> حفظ على السيرفر
+                        <span class="btn-icon"></span> حفظ على السيرفر
                     </button>
                     <button id="pullServerBtn" type="button" class="btn-secondary">
-                        <span class="btn-icon">⬇️</span> مزامنة
+                        <span class="btn-icon"></span> مزامنة
                     </button>
                 </div>
                 <div class="action-group secondary-actions">
                     <button id="togglePreviewBtn" type="button" class="btn-ghost" title="إظهار / إخفاء المعاينة">
-                        <span class="btn-icon">👁</span> معاينة
+                        <span class="btn-icon"></span> معاينة
                     </button>
                     <a href="admin-accounts.html" class="btn-ghost" title="إدارة حسابات المستخدمين">
-                        <span class="btn-icon">👥</span> الحسابات
+                        <span class="btn-icon"></span> الحسابات
                     </a>
                     <a href="index.html" target="_blank" rel="noopener" class="btn-link">
-                        <span class="btn-icon">🌐</span> الموقع
+                        <span class="btn-icon"></span> الموقع
                     </a>
                     <button id="resetBtn" type="button" class="btn-ghost">
                         <span class="btn-icon">↺</span>
                     </button>
                     <button id="cleanFinalBtn" type="button" class="btn-danger">
-                        <span class="btn-icon">🚪</span>
+                        <span class="btn-icon"></span>
                     </button>
                 </div>
             </div>
@@ -63,13 +65,13 @@
                 <!-- ★ GROUP 1: المحتوى -->
                 <div class="panel-group">
                     <div class="panel-group-header">
-                        <span class="panel-group-icon">✍️</span>
+                        <span class="panel-group-icon"></span>
                         <span>المحتوى والنصوص</span>
                     </div>
 
                     <details class="panel" id="panelIdentity" open>
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🪪</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الهوية والأساسيات</span>
                             <span class="panel-summary-sub">الاسم، الهاتف، الروابط، اللغة</span>
                         </summary>
@@ -95,7 +97,7 @@
 
                     <details class="panel" id="panelHero">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🦸</span>
+                            <span class="panel-summary-icon"></span>
                             <span>Hero — الصفحة الرئيسية</span>
                             <span class="panel-summary-sub">العنوان الكبير، الوصف، أزرار CTA</span>
                         </summary>
@@ -113,7 +115,7 @@
 
                     <details class="panel" id="panelAbout">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">👤</span>
+                            <span class="panel-summary-icon"></span>
                             <span>About</span>
                             <span class="panel-summary-sub">القصة والمهارات</span>
                         </summary>
@@ -131,7 +133,7 @@
 
                     <details class="panel" id="panelWork">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">💼</span>
+                            <span class="panel-summary-icon"></span>
                             <span>Work — الأعمال</span>
                             <span class="panel-summary-sub">كروت المشاريع والعنوان</span>
                         </summary>
@@ -154,7 +156,7 @@
 
                     <details class="panel" id="panelLinks">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🔗</span>
+                            <span class="panel-summary-icon"></span>
                             <span>Links — التواصل</span>
                             <span class="panel-summary-sub">السوشيال، أزرار CTA، روابط إضافية</span>
                         </summary>
@@ -176,7 +178,7 @@
 
                     <details class="panel" id="panelForm">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">💬</span>
+                            <span class="panel-summary-icon"></span>
                             <span>فورم واتساب</span>
                             <span class="panel-summary-sub">نصوص الفورم والرسائل السريعة</span>
                         </summary>
@@ -199,7 +201,7 @@
 
                     <details class="panel" id="panelExtra">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">📑</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الأقسام الإضافية</span>
                             <span class="panel-summary-sub">Services · Pricing · Reviews · Gallery · FAQ</span>
                         </summary>
@@ -216,13 +218,13 @@
                 <!-- ★ GROUP 2: التصميم -->
                 <div class="panel-group">
                     <div class="panel-group-header">
-                        <span class="panel-group-icon">🎨</span>
+                        <span class="panel-group-icon"></span>
                         <span>التصميم والإعدادات</span>
                     </div>
 
                     <details class="panel" id="panelDesign">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🖌️</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الشكل والأقسام</span>
                             <span class="panel-summary-sub">الألوان، الخطوط، إظهار الأقسام</span>
                         </summary>
@@ -248,7 +250,7 @@
 
                     <details class="panel" id="panelAssets">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🖼️</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الصور والمشاركة</span>
                             <span class="panel-summary-sub">صورة البروفايل، OG image، Share</span>
                         </summary>
@@ -281,7 +283,7 @@
 
                     <details class="panel" id="panelSeo">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🔍</span>
+                            <span class="panel-summary-icon"></span>
                             <span>SEO والنظام</span>
                             <span class="panel-summary-sub">Meta tags، Analytics، رسائل التنبيه</span>
                         </summary>
@@ -300,21 +302,21 @@
                 <!-- ★ GROUP 3: البيكاند -->
                 <div class="panel-group">
                     <div class="panel-group-header">
-                        <span class="panel-group-icon">🗄️</span>
+                        <span class="panel-group-icon"></span>
                         <span>البيانات من السيرفر</span>
                     </div>
 
                     <details class="panel" id="aiPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🤖</span>
+                            <span class="panel-summary-icon"></span>
                             <span>زعزع — مساعد الـ AI</span>
                             <span class="panel-summary-sub">التحكم في المساعد، شات كل زائر لوحده</span>
                         </summary>
                         <div class="panel-body">
                             <div class="bot-tabs">
-                                <button class="bot-tab active" data-tab="settings">⚙️ الإعدادات</button>
-                                <button class="bot-tab" data-tab="logs">💬 محادثات الزوار</button>
-                                <button class="bot-tab" data-tab="moods">🎭 المودات</button>
+                                <button class="bot-tab active" data-tab="settings">الإعدادات</button>
+                                <button class="bot-tab" data-tab="logs">محادثات الزوار</button>
+                                <button class="bot-tab" data-tab="moods">المودات</button>
                             </div>
 
                             <div class="bot-tab-content" id="aiTabSettings">
@@ -337,7 +339,7 @@
 
                                 <details class="panel" id="aiPromptPanel" style="margin-top:16px">
                                     <summary class="panel-summary" style="padding:10px 12px">
-                                        <span class="panel-summary-icon">🧬</span>
+                                        <span class="panel-summary-icon"></span>
                                         <span>الشخصية والبرومبت (متقدم)</span>
                                         <span class="panel-summary-sub">تحكم كامل في شخصية زعزع والمودات الأساسية</span>
                                     </summary>
@@ -365,19 +367,19 @@
                                 </details>
 
                                 <div class="projects-toolbar" style="margin-top:14px">
-                                    <button id="aiSaveSettingsBtn" class="btn-primary">💾 حفظ الإعدادات</button>
-                                    <button id="aiRefreshSettingsBtn" class="btn-secondary">🔄 تحديث</button>
+                                    <button id="aiSaveSettingsBtn" class="btn-primary">حفظ الإعدادات</button>
+                                    <button id="aiRefreshSettingsBtn" class="btn-secondary">تحديث</button>
                                 </div>
                                 <p id="aiSettingsMsg" class="form-msg"></p>
                             </div>
 
                             <div class="bot-tab-content" id="aiTabLogs" hidden>
                                 <div class="projects-toolbar">
-                                    <button id="aiRefreshLogsBtn" class="btn-secondary">🔄 تحديث</button>
-                                    <button id="aiDeleteAllLogsBtn" class="btn-danger">🗑 مسح كل المحادثات</button>
+                                    <button id="aiRefreshLogsBtn" class="btn-secondary">تحديث</button>
+                                    <button id="aiDeleteAllLogsBtn" class="btn-danger">مسح كل المحادثات</button>
                                 </div>
                                 <div class="ai-threads-layout">
-                                    <div class="ai-threads-list" id="aiThreadsList"><p class="projects-hint">⏳ جارٍ التحميل...</p></div>
+                                    <div class="ai-threads-list" id="aiThreadsList"><p class="projects-hint">جارٍ التحميل...</p></div>
                                     <div class="ai-thread-chat" id="aiThreadChat">
                                         <p class="projects-hint">اختار زائر من القائمة عشان تشوف محادثته كاملة.</p>
                                     </div>
@@ -388,14 +390,14 @@
                                 <p class="projects-hint" style="margin:0 0 14px">المودات دي بتظهر جنب "هزار"/"جد" لما زائر يفتح شات زعزع — كل مود ليه تعليمات شخصية خاصة بيه.</p>
                                 <div class="projects-toolbar">
                                     <button id="moodsAddBtn" type="button" class="btn-primary"><span>+</span> إضافة مود جديد</button>
-                                    <button id="moodsLoadBtn" type="button" class="btn-secondary">🔄 تحديث</button>
+                                    <button id="moodsLoadBtn" type="button" class="btn-secondary">تحديث</button>
                                 </div>
                                 <div class="project-form" id="moodsForm" hidden>
                                     <h4 id="moodsFormTitle">مود جديد</h4>
                                     <input type="hidden" id="moodsFormId">
                                     <div class="project-form-grid" id="moodsFields"></div>
                                     <div class="projects-toolbar">
-                                        <button id="moodsSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                        <button id="moodsSaveBtn" type="button" class="btn-primary">حفظ</button>
                                         <button id="moodsCancelBtn" type="button" class="btn-secondary">إلغاء</button>
                                     </div>
                                     <p id="moodsFormMsg" class="form-msg"></p>
@@ -407,13 +409,13 @@
 
                     <details class="panel" id="projectsPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">📦</span>
+                            <span class="panel-summary-icon"></span>
                             <span>المشاريع</span>
                             <span class="panel-summary-sub">إضافة وتعديل وحذف المشاريع</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="loadProjectsBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="loadProjectsBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="addProjectBtn" type="button" class="btn-primary"><span>+</span> مشروع جديد</button>
                             </div>
                             <div class="project-form" id="projectForm" hidden>
@@ -422,14 +424,14 @@
                                 <input type="hidden" id="pImageUrl">
                                 <div class="project-image-upload">
                                     <div class="project-image-preview" id="projectImagePreview">
-                                        <span class="project-image-placeholder">🖼️ لا توجد صورة</span>
+                                        <span class="project-image-placeholder">لا توجد صورة</span>
                                     </div>
                                     <div class="project-image-actions">
                                         <label class="btn-secondary btn-sm project-image-upload-btn">
-                                            📤 رفع صورة
+                                            رفع صورة
                                             <input type="file" id="pImageFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
                                         </label>
-                                        <button type="button" class="btn-danger btn-sm" id="removeProjectImageBtn" hidden>🗑 إزالة</button>
+                                        <button type="button" class="btn-danger btn-sm" id="removeProjectImageBtn" hidden>إزالة</button>
                                     </div>
                                     <p class="project-image-status" id="projectImageStatus"></p>
                                 </div>
@@ -445,7 +447,7 @@
                                     <label class="checkbox-label"><input type="checkbox" id="pVisible" checked> ظاهر على الموقع</label>
                                 </div>
                                 <div class="project-form-actions">
-                                    <button id="saveProjectBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="saveProjectBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="cancelProjectBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="projectFormMsg" class="form-msg"></p>
@@ -456,13 +458,13 @@
 
                     <details class="panel" id="songsPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🎵</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الأغاني المفضلة</span>
                             <span class="panel-summary-sub">Spotify · YouTube · Cover</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="loadSongsBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="loadSongsBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="addSongBtn" type="button" class="btn-primary"><span>+</span> أغنية جديدة</button>
                             </div>
                             <div class="project-form" id="songForm" hidden>
@@ -481,7 +483,7 @@
                                     <label class="checkbox-label"><input type="checkbox" id="sVisible" checked> ظاهر على الموقع</label>
                                 </div>
                                 <div class="project-form-actions">
-                                    <button id="saveSongBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="saveSongBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="cancelSongBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="songFormMsg" class="form-msg"></p>
@@ -492,13 +494,13 @@
 
                     <details class="panel" id="linksPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🔗</span>
+                            <span class="panel-summary-icon"></span>
                             <span>روابط التواصل (اللينكات)</span>
                             <span class="panel-summary-sub">إضافة لينكات جديدة وصورة لكل لينك</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="loadLinksBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="loadLinksBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="addLinkBtn" type="button" class="btn-primary"><span>+</span> لينك جديد</button>
                             </div>
                             <div class="project-form" id="linkForm" hidden>
@@ -507,14 +509,14 @@
                                 <input type="hidden" id="lImageUrl">
                                 <div class="project-image-upload">
                                     <div class="project-image-preview" id="linkImagePreview">
-                                        <span class="project-image-placeholder">🖼️ لا توجد صورة</span>
+                                        <span class="project-image-placeholder">لا توجد صورة</span>
                                     </div>
                                     <div class="project-image-actions">
                                         <label class="btn-secondary btn-sm project-image-upload-btn">
-                                            📤 رفع صورة
+                                            رفع صورة
                                             <input type="file" id="lImageFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
                                         </label>
-                                        <button type="button" class="btn-danger btn-sm" id="removeLinkImageBtn" hidden>🗑 إزالة</button>
+                                        <button type="button" class="btn-danger btn-sm" id="removeLinkImageBtn" hidden>إزالة</button>
                                     </div>
                                     <p class="project-image-status" id="linkImageStatus"></p>
                                 </div>
@@ -526,7 +528,7 @@
                                     <label class="checkbox-label"><input type="checkbox" id="lVisible" checked> ظاهر على الموقع</label>
                                 </div>
                                 <div class="project-form-actions">
-                                    <button id="saveLinkBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="saveLinkBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="cancelLinkBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="linkFormMsg" class="form-msg"></p>
@@ -537,13 +539,13 @@
 
                     <details class="panel" id="guestbookPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">📖</span>
+                            <span class="panel-summary-icon"></span>
                             <span>دفتر الزوار</span>
                             <span class="panel-summary-sub">وافق على الرسايل قبل ما تظهر للزوار</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="loadGuestbookBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="loadGuestbookBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                             </div>
                             <div id="guestbookAdminList"><p class="projects-hint">اضغط "تحميل" لعرض رسايل الزوار.</p></div>
                         </div>
@@ -552,13 +554,13 @@
 
                     <details class="panel" id="pricingPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">💳</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الباقات والأسعار</span>
                             <span class="panel-summary-sub">إدارة صفحة /pricing</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="pricingLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="pricingLoadBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="pricingAddBtn" type="button" class="btn-primary"><span>+</span> إضافة جديد</button>
                             </div>
                             <div class="project-form" id="pricingForm" hidden>
@@ -566,7 +568,7 @@
                                 <input type="hidden" id="pricingFormId">
                                 <div class="project-form-grid" id="pricingFields"></div>
                                 <div class="project-form-actions">
-                                    <button id="pricingSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="pricingSaveBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="pricingCancelBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="pricingFormMsg" class="form-msg"></p>
@@ -577,13 +579,13 @@
 
                     <details class="panel" id="processPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🧭</span>
+                            <span class="panel-summary-icon"></span>
                             <span>خطوات العمل</span>
                             <span class="panel-summary-sub">إدارة صفحة /process</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="processLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="processLoadBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="processAddBtn" type="button" class="btn-primary"><span>+</span> إضافة جديد</button>
                             </div>
                             <div class="project-form" id="processForm" hidden>
@@ -591,7 +593,7 @@
                                 <input type="hidden" id="processFormId">
                                 <div class="project-form-grid" id="processFields"></div>
                                 <div class="project-form-actions">
-                                    <button id="processSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="processSaveBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="processCancelBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="processFormMsg" class="form-msg"></p>
@@ -602,7 +604,7 @@
 
                     <details class="panel" id="blogPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">📝</span>
+                            <span class="panel-summary-icon"></span>
                             <span>المدونة</span>
                             <span class="panel-summary-sub">إدارة صفحة /blog</span>
                         </summary>
@@ -616,7 +618,7 @@
 
                                 <div class="fb-composer-image-preview" id="fbImagePreview" hidden>
                                     <img id="fbImagePreviewImg" src="" alt="">
-                                    <button type="button" class="fb-image-remove" id="fbImageRemoveBtn" title="شيل الصورة">✕</button>
+                                    <button type="button" class="fb-image-remove" id="fbImageRemoveBtn" title="شيل الصورة"></button>
                                 </div>
 
                                 <input type="text" id="fbPostTags" class="fb-composer-tags" placeholder="تاجز (مفصولة بفاصلة، اختياري)">
@@ -624,7 +626,7 @@
                                 <div class="fb-composer-actions">
                                     <label class="fb-composer-photo-btn" id="fbPhotoBtn">
                                         <input type="file" id="fbImageInput" accept="image/png,image/jpeg,image/webp" hidden>
-                                        🖼️ صورة
+                                        صورة
                                     </label>
                                     <div class="fb-composer-publish-group">
                                         <label class="fb-composer-draft-toggle">
@@ -638,7 +640,7 @@
                             </div>
 
                             <div class="projects-toolbar">
-                                <button id="blogLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحديث القايمة</button>
+                                <button id="blogLoadBtn" type="button" class="btn-secondary"><span></span> تحديث القايمة</button>
                             </div>
                             <div id="blogFeed" class="fb-feed"><p class="projects-hint">اضغط "تحديث القايمة" لعرض البوستات.</p></div>
                         </div>
@@ -646,13 +648,13 @@
 
                     <details class="panel" id="changelogPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🗓️</span>
+                            <span class="panel-summary-icon"></span>
                             <span>سجل التحديثات</span>
                             <span class="panel-summary-sub">إدارة صفحة /changelog</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="changelogLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="changelogLoadBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="changelogAddBtn" type="button" class="btn-primary"><span>+</span> إضافة جديد</button>
                             </div>
                             <div class="project-form" id="changelogForm" hidden>
@@ -660,7 +662,7 @@
                                 <input type="hidden" id="changelogFormId">
                                 <div class="project-form-grid" id="changelogFields"></div>
                                 <div class="project-form-actions">
-                                    <button id="changelogSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="changelogSaveBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="changelogCancelBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="changelogFormMsg" class="form-msg"></p>
@@ -671,13 +673,13 @@
 
                     <details class="panel" id="stackPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">🧱</span>
+                            <span class="panel-summary-icon"></span>
                             <span>الستاك التقني</span>
                             <span class="panel-summary-sub">إدارة صفحة /stack</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="stackLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="stackLoadBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                                 <button id="stackAddBtn" type="button" class="btn-primary"><span>+</span> إضافة جديد</button>
                             </div>
                             <div class="project-form" id="stackForm" hidden>
@@ -685,7 +687,7 @@
                                 <input type="hidden" id="stackFormId">
                                 <div class="project-form-grid" id="stackFields"></div>
                                 <div class="project-form-actions">
-                                    <button id="stackSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                                    <button id="stackSaveBtn" type="button" class="btn-primary">حفظ</button>
                                     <button id="stackCancelBtn" type="button" class="btn-ghost">إلغاء</button>
                                 </div>
                                 <p id="stackFormMsg" class="form-msg"></p>
@@ -696,13 +698,13 @@
 
                     <details class="panel" id="quotePanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">💬</span>
+                            <span class="panel-summary-icon"></span>
                             <span>طلبات عروض الأسعار</span>
                             <span class="panel-summary-sub">الطلبات الجاية من صفحة /quote</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="quoteLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="quoteLoadBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                             </div>
                             <div id="quoteList"><p class="projects-hint">اضغط "تحميل" لعرض الطلبات.</p></div>
                         </div>
@@ -710,13 +712,13 @@
 
                     <details class="panel" id="bookingPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">📅</span>
+                            <span class="panel-summary-icon"></span>
                             <span>طلبات الحجز</span>
                             <span class="panel-summary-sub">الطلبات الجاية من صفحة /book</span>
                         </summary>
                         <div class="panel-body">
                             <div class="projects-toolbar">
-                                <button id="bookingLoadBtn" type="button" class="btn-secondary"><span>🔄</span> تحميل</button>
+                                <button id="bookingLoadBtn" type="button" class="btn-secondary"><span></span> تحميل</button>
                             </div>
                             <div id="bookingList"><p class="projects-hint">اضغط "تحميل" لعرض الطلبات.</p></div>
                         </div>
@@ -724,7 +726,7 @@
 
                     <details class="panel" id="analyticsPanel">
                         <summary class="panel-summary">
-                            <span class="panel-summary-icon">📊</span>
+                            <span class="panel-summary-icon"></span>
                             <span>تحليلات الزوار</span>
                             <span class="panel-summary-sub">أجهزة · أقسام · جدول الزيارات</span>
                         </summary>
@@ -737,18 +739,18 @@
                                 <div class="stat-card"><span class="stat-num" id="statAvgTime">—</span><span class="stat-label">متوسط الجلسة</span></div>
                             </div>
                             <div class="analytics-telegram-row">
-                                <button id="sendDailySummaryBtn" class="btn-secondary btn-sm">📨 ابعت ملخص تليجرام دلوقتي</button>
+                                <button id="sendDailySummaryBtn" class="btn-secondary btn-sm">ابعت ملخص تليجرام دلوقتي</button>
                                 <span class="panel-summary-sub">بيتبعت تلقائي كل يوم الساعة 10 بليل</span>
                             </div>
                             <div class="analytics-grid">
-                                <div class="analytics-col"><h3>📱 الأجهزة</h3><div id="deviceStats" class="stats-list"></div></div>
-                                <div class="analytics-col"><h3>👁 أكثر الأقسام</h3><div id="sectionStats" class="stats-list"></div></div>
-                                <div class="analytics-col"><h3>🖱 أكثر المشاريع</h3><div id="projectStats" class="stats-list"></div></div>
+                                <div class="analytics-col"><h3>الأجهزة</h3><div id="deviceStats" class="stats-list"></div></div>
+                                <div class="analytics-col"><h3>أكثر الأقسام</h3><div id="sectionStats" class="stats-list"></div></div>
+                                <div class="analytics-col"><h3>أكثر المشاريع</h3><div id="projectStats" class="stats-list"></div></div>
                             </div>
                             <div class="analytics-visitors">
                                 <div class="analytics-visitors-header">
-                                    <h3>🕐 آخر الزوار</h3>
-                                    <button id="refreshAnalyticsBtn" class="btn-secondary btn-sm">🔄 تحديث</button>
+                                    <h3>آخر الزوار</h3>
+                                    <button id="refreshAnalyticsBtn" class="btn-secondary btn-sm">تحديث</button>
                                 </div>
                                 <div id="visitorsList"><p class="projects-hint">اضغط تحديث.</p></div>
                             </div>
@@ -759,7 +761,7 @@
                 <!-- ★ GROUP 4: متقدم -->
                 <div class="panel-group">
                     <div class="panel-group-header">
-                        <span class="panel-group-icon">⚙️</span>
+                        <span class="panel-group-icon"></span>
                         <span>متقدم</span>
                     </div>
 
@@ -795,7 +797,7 @@
                         </div>
                         <div class="preview-toolbar-actions">
                             <span id="previewLangBadge">EN</span>
-                            <button class="preview-refresh-btn" id="previewRefreshBtn" title="تحديث المعاينة">🔄</button>
+                            <button class="preview-refresh-btn" id="previewRefreshBtn" title="تحديث المعاينة"></button>
                         </div>
                     </div>
                     <div class="preview-device">
@@ -824,5 +826,6 @@
     <script src="admin.js?v=29"></script>
     <script src="admin-content.js?v=4"></script>
     <script src="admin-blog.js?v=2"></script>
-<script src="theme.js"></script><script src="admin-new.js"></script></body>
+<script src="fix.js" defer></script>
+<script src="vendor/lucide.min.js"></script><script src="dash.js"></script></body>
 </html>

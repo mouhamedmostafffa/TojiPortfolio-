@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src https://fonts.googleapis.com 'self'; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://bxlkrjpcicgcszzguayy.supabase.co http://localhost:5000; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; frame-src 'self'; connect-src 'self' https://bxlkrjpcicgcszzguayy.supabase.co http://localhost:5000; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
     <title>الحسابات | TOJI Admin</title>
     <link rel="stylesheet" href="admin.css?v=22">
     <link rel="stylesheet" href="admin-accounts.css?v=5">
-<link rel="stylesheet" href="theme.css"></head>
+<link rel="stylesheet" href="fix.css">
+<link rel="stylesheet" href="dash.css">
+</head>
 <body>
     <main class="admin-shell">
         <header class="topbar">
@@ -26,7 +28,7 @@
                         <span class="btn-icon">↩</span> رجوع للوحة
                     </a>
                     <button id="logoutBtn" type="button" class="btn-danger">
-                        <span class="btn-icon">🚪</span> خروج
+                        <span class="btn-icon"></span> خروج
                     </button>
                 </div>
             </div>
@@ -45,7 +47,7 @@
 
             <!-- ── إعدادات ميزة الحسابات ── -->
             <details class="panel" id="settingsPanel">
-                <summary>⚙️ إعدادات ميزة الحسابات</summary>
+                <summary>إعدادات ميزة الحسابات</summary>
                 <div class="panel-body">
                     <form id="settingsForm" class="acc-settings-form">
                         <div class="acc-toggle-grid">
@@ -78,7 +80,7 @@
 
             <!-- ── إعلانات لكل الحسابات ── -->
             <details class="panel" id="broadcastPanel">
-                <summary>📢 إعلان لكل الحسابات</summary>
+                <summary>إعلان لكل الحسابات</summary>
                 <div class="panel-body">
                     <div class="acc-broadcast-composer">
                         <textarea id="broadcastText" rows="2" placeholder="اكتب إعلان يظهر لكل المسجلين... (خصم العيد، تحديث جديد...)" maxlength="500"></textarea>
@@ -95,10 +97,10 @@
 
             <!-- ── ردود جاهزة ── -->
             <details class="panel" id="templatesPanel">
-                <summary>📋 ردود جاهزة</summary>
+                <summary>ردود جاهزة</summary>
                 <div class="panel-body">
                     <div class="projects-toolbar">
-                        <button id="templatesLoadBtn" type="button" class="btn-secondary">🔄 تحديث</button>
+                        <button id="templatesLoadBtn" type="button" class="btn-secondary">تحديث</button>
                         <button id="templatesAddBtn" type="button" class="btn-primary"><span>+</span> رد جديد</button>
                     </div>
                     <div class="project-form" id="templatesForm" hidden>
@@ -106,7 +108,7 @@
                         <input type="hidden" id="templatesFormId">
                         <div class="project-form-grid" id="templatesFields"></div>
                         <div class="project-form-actions">
-                            <button id="templatesSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                            <button id="templatesSaveBtn" type="button" class="btn-primary">حفظ</button>
                             <button id="templatesCancelBtn" type="button" class="btn-ghost">إلغاء</button>
                         </div>
                         <p id="templatesFormMsg" class="form-msg"></p>
@@ -117,7 +119,7 @@
 
             <!-- ── صندوق رسائل الزوار ── -->
             <details class="panel" id="inboxPanel">
-                <summary>💬 رسائل الزوار</summary>
+                <summary>رسائل الزوار</summary>
                 <div class="panel-body">
                     <div class="acc-inbox-layout">
                         <div class="acc-inbox-list" id="inboxList"><p class="projects-hint">اضغط هنا لعرض الرسائل.</p></div>
@@ -130,10 +132,10 @@
 
             <!-- ── الإنجازات (Badges) ── -->
             <details class="panel" id="badgesPanel">
-                <summary>🏅 الإنجازات (Badges)</summary>
+                <summary>الإنجازات (Badges)</summary>
                 <div class="panel-body">
                     <div class="projects-toolbar">
-                        <button id="badgesLoadBtn" type="button" class="btn-secondary">🔄 تحديث</button>
+                        <button id="badgesLoadBtn" type="button" class="btn-secondary">تحديث</button>
                         <button id="badgesAddBtn" type="button" class="btn-primary"><span>+</span> إنجاز جديد</button>
                     </div>
                     <div class="project-form" id="badgesForm" hidden>
@@ -141,7 +143,7 @@
                         <input type="hidden" id="badgesFormId">
                         <div class="project-form-grid" id="badgesFields"></div>
                         <div class="project-form-actions">
-                            <button id="badgesSaveBtn" type="button" class="btn-primary">💾 حفظ</button>
+                            <button id="badgesSaveBtn" type="button" class="btn-primary">حفظ</button>
                             <button id="badgesCancelBtn" type="button" class="btn-ghost">إلغاء</button>
                         </div>
                         <p id="badgesFormMsg" class="form-msg"></p>
@@ -190,7 +192,7 @@
         <!-- ── مودال تفاصيل الحساب ── -->
         <div class="acc-modal-overlay" id="detailOverlay" hidden>
             <div class="acc-modal">
-                <button class="acc-modal-close" id="detailClose" type="button">✕</button>
+                <button class="acc-modal-close" id="detailClose" type="button"></button>
                 <h3 id="detailName">—</h3>
                 <p class="acc-modal-email" id="detailEmail">—</p>
 
@@ -233,7 +235,7 @@
                 <label class="acc-modal-field">رسالة ترحيب مخصصة (زي إشعار VIP، هتظهر ليه بس)
                     <textarea id="detailWelcomeMsg" rows="2" maxlength="500" placeholder="اكتب رسالة شخصية للزائر ده..."></textarea>
                 </label>
-                <button class="btn-secondary" id="detailWelcomeSendBtn" type="button">📨 ابعت الرسالة</button>
+                <button class="btn-secondary" id="detailWelcomeSendBtn" type="button">ابعت الرسالة</button>
                 <span class="acc-form-msg" id="detailWelcomeMsgStatus"></span>
 
                 <hr>
@@ -241,7 +243,7 @@
                 <label class="acc-modal-field">هدية كود خصم يدوي
                     <input type="number" id="detailGiftPercent" min="1" max="100" placeholder="نسبة الخصم %">
                 </label>
-                <button class="btn-secondary" id="detailGiftBtn" type="button">🎁 ابعت كود خصم</button>
+                <button class="btn-secondary" id="detailGiftBtn" type="button">ابعت كود خصم</button>
                 <span class="acc-form-msg" id="detailGiftMsg"></span>
 
                 <hr>
@@ -261,5 +263,6 @@
     <script src="api.js?v=24"></script>
     <script src="admin-accounts.js?v=5"></script>
     <script src="admin-content.js?v=4"></script>
-<script src="theme.js"></script></body>
+<script src="fix.js" defer></script>
+<script src="dash.js"></script></body>
 </html>

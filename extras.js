@@ -1,0 +1,22 @@
+(()=>{if(document.body.dataset.page)return;const w=(a,b)=>lang=='ar'?a:b,M=C.marketing,at=document.getElementById('contact');
+const safe=u=>/^(https?:\/\/|assets\/)/.test(u||'')?e(u):'';
+const sec=(id,title,html,cls='grid')=>{const s=document.createElement('section');s.id=id;s.innerHTML=`<h2>${title}</h2><div class="${cls}">${html}</div>`;at.before(s);return s};
+const on=k=>C.sections?.[k]!==false;
+if(on('gallery')&&M.gallery)sec('gallery',e(M.gallery.title),list(M.gallery.items,g=>`<figure class="tile">${safe(g.image)?`<img src="${safe(g.image)}" alt="" onerror="this.remove()">`:''}<figcaption>${e(g.title)}</figcaption></figure>`),'strip');
+if(on('testimonials')&&M.testimonials)sec('testimonials',e(M.testimonials.title),list(M.testimonials.items,q=>`<blockquote class="tile"><p>${e(q.quote)}</p><b>${e(q.name)}</b></blockquote>`));
+const remote=async(id,title,api,m,f)=>{const s=sec(id,title,'');s.hidden=true;try{const r=await TojiAPI[api][m]();if(r.data?.length){s.querySelector('div').innerHTML=list(r.data,f);s.hidden=false}}catch{}};
+const link=(u,n)=>safe(u)?`<a class="btn" href="${safe(u)}" target="_blank" rel="noopener">${n}</a>`:'';
+const card=p=>`<article class="tile"><h3>${e(p.title)}</h3><p>${e(p.description)}</p>${link(p.link||p.url,w('افتح','Open'))}</article>`;
+remote('projects',w('المشاريع','Projects'),'ProjectsAPI','getPublic',card);
+remote('wip',w('شغال عليه','In progress'),'WipAPI','getAll',card);
+remote('songs',w('الأغاني','Songs'),'SongsAPI','getPublic',s=>`<article class="tile"><h3>${e(s.moodEmoji)} ${e(s.title)}</h3><p>${e(s.artist)}</p><div class="btns">${link(s.youtubeUrl,'YouTube')}${link(s.spotifyUrl,'Spotify')}</div></article>`);
+const sh=sec('share',w('شارك','Share'),`<canvas></canvas><div class="btns"><button class="btn main" id="sb">${w('انسخ أو شارك','Share or copy')}</button><button class="btn" id="snd"></button><button class="btn" id="tour">${w('جولة','Tour')}</button></div>`,'tile center');
+const url=C.site.canonicalUrl||location.href;window.QRCode?.toCanvas(sh.querySelector('canvas'),url,{width:200,margin:2});
+sh.querySelector('#sb').onclick=async ev=>{try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);ev.target.textContent=w('اتنسخ','Copied')}}catch{}};
+let snd=false,ac;try{snd=localStorage.getItem('snd')=='1'}catch{}
+const sb=sh.querySelector('#snd'),label=()=>sb.textContent=snd?w('الصوت شغال','Sound on'):w('الصوت مقفول','Sound off');label();
+sb.onclick=()=>{snd=!snd;try{localStorage.setItem('snd',snd?'1':'0')}catch{}label()};
+addEventListener('click',ev=>{if(!snd||!ev.target.closest('a,button,summary'))return;ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.04;o.frequency.value=520;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)});
+sh.querySelector('#tour').onclick=()=>{const all=[...document.querySelectorAll('main>section:not([hidden])')];let i=0;const bar=document.createElement('div');bar.className='tour';bar.innerHTML=`<button class="btn main">${w('التالي','Next')}</button><button class="btn">${w('إنهاء','End')}</button>`;document.body.append(bar);const go=()=>all[i].scrollIntoView();go();const[n,x]=bar.children;n.onclick=()=>{if(++i>=all.length)return bar.remove();go()};x.onclick=()=>bar.remove()};
+const bot=document.createElement('a');bot.className='btn';bot.href='zaza.html';bot.textContent=w('زعزع','Zaza');document.querySelector('.nav-actions').before(bot);
+})();

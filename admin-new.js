@@ -1,0 +1,10 @@
+const init=()=>{const ws=document.querySelector('.admin-workspace');if(!ws||ws.querySelector('.adm'))return;
+const panels=[...ws.querySelectorAll('.panel')];if(!panels.length)return;
+const box=document.createElement('div'),nav=document.createElement('nav'),sel=document.createElement('select'),main=document.createElement('div');
+box.className='adm';main.append(...ws.childNodes);box.append(nav,sel,main);ws.append(box);
+const name=p=>{const s=p.querySelector('.panel-summary')||p;const c=s.cloneNode(true);c.querySelectorAll('.panel-summary-sub,.panel-summary-icon').forEach(x=>x.remove());return c.textContent.trim().slice(0,40)};
+const show=i=>{panels.forEach((p,n)=>p.classList.toggle('off',n!=i));ws.querySelectorAll('.panel-group').forEach(g=>g.classList.toggle('off',!g.contains(panels[i])));
+const p=panels[i];if(p.tagName=='DETAILS'&&!p.open)p.querySelector('summary').click();[...nav.children].forEach((b,n)=>b.classList.toggle('on',n==i));sel.value=i};
+panels.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name(p);b.onclick=()=>show(i);nav.append(b);sel.add(new Option(name(p),i))});
+sel.onchange=()=>show(+sel.value);show(0)};
+addEventListener('load',()=>{init();new MutationObserver(init).observe(document.body,{childList:true,subtree:true})});

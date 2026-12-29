@@ -32,7 +32,7 @@
 .acc-toggle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .acc-toggle {
     display: flex; align-items: center; gap: 8px;
-    padding: 10px 12px; border-radius: 16px;
+    padding: 10px 12px; border-radius: 10px;
     background: var(--panel-soft); border: 1px solid var(--border);
     color: var(--text); font-size: 0.85rem; cursor: pointer;
 }
@@ -44,7 +44,7 @@
     font-size: 0.8rem; color: var(--muted); font-weight: 600;
 }
 .acc-field-grid input, .acc-modal-field input, .acc-modal-field textarea {
-    padding: 10px 12px; border-radius: 8px;
+    padding: 10px 12px; border-radius: 9px;
     border: 1px solid var(--border); background: var(--panel-solid);
     color: var(--text); font-family: inherit; font-size: 0.88rem;
 }
@@ -57,19 +57,19 @@
 .acc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .acc-toolbar input[type="search"] {
     flex: 1; max-width: 340px;
-    padding: 10px 14px; border-radius: 16px;
+    padding: 10px 14px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--panel-solid);
     color: var(--text); font-family: inherit; font-size: 0.88rem;
 }
 .acc-filter-select {
-    padding: 10px 12px; border-radius: 16px;
+    padding: 10px 12px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--panel-solid);
     color: var(--text); font-family: inherit; font-size: 0.85rem;
     cursor: pointer;
 }
 .acc-count { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
 
-.acc-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; }
+.acc-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
 .acc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .acc-table thead th {
     text-align: start; padding: 10px 12px; color: var(--muted);
@@ -87,8 +87,8 @@
 }
 
 .acc-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-.acc-badge.is-active { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--good); }
-.acc-badge.is-inactive { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--rose); }
+.acc-badge.is-active { background: rgba(115, 216, 155, 0.15); color: var(--good); }
+.acc-badge.is-inactive { background: rgba(255, 107, 107, 0.15); color: #ff6b6b; }
 
 .acc-pagination { display: flex; gap: 6px; flex-wrap: wrap; }
 .acc-page-btn {
@@ -141,13 +141,13 @@
 /* ── إعلانات لكل الحسابات ── */
 .acc-broadcast-composer { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
 .acc-broadcast-composer textarea {
-    flex: 1; padding: 10px 12px; border-radius: 16px;
+    flex: 1; padding: 10px 12px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--panel-solid);
     color: var(--text); font-family: inherit; font-size: 0.88rem; resize: vertical;
 }
 .acc-broadcast-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .acc-broadcast-item {
-    padding: 12px 14px; border-radius: 16px;
+    padding: 12px 14px; border-radius: 10px;
     background: var(--panel); border: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
@@ -164,7 +164,7 @@
 .acc-inbox-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; max-height: 420px; }
 .acc-inbox-thread-btn {
     display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-    padding: 10px 12px; border-radius: 16px; border: 1px solid var(--border);
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--panel); color: var(--text); cursor: pointer; text-align: start; font-family: inherit;
 }
 .acc-inbox-thread-btn:hover { background: var(--panel-soft); }
@@ -173,9 +173,9 @@
 .acc-inbox-thread-btn span { font-size: 0.76rem; color: var(--muted); }
 .acc-inbox-thread { display: flex; flex-direction: column; }
 .acc-inbox-msgs { flex: 1; display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; padding: 4px; }
-.acc-inbox-msg { max-width: 75%; padding: 8px 12px; border-radius: 16px; font-size: 0.85rem; line-height: 1.5; }
+.acc-inbox-msg { max-width: 75%; padding: 8px 12px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; }
 .acc-inbox-msg.from-user { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
-.acc-inbox-msg.from-admin { align-self: flex-end; background: var(--accent); color: var(--fg); }
+.acc-inbox-msg.from-admin { align-self: flex-end; background: var(--accent); color: #000; }
 .acc-inbox-reply-row { display: flex; gap: 8px; margin-top: 10px; }
 .acc-inbox-reply-row input {
     flex: 1; padding: 9px 12px; border-radius: 999px;

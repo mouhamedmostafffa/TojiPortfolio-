@@ -53,12 +53,12 @@ svg,
 }
 
 .dock-sound-btn:hover {
-    color: var(--primary);
+    color: var(--rose);
     transform: translateY(-3px) scale(1.1);
 }
 
 .dock-sound-btn.sound-on {
-    color: var(--mint);
+    color: var(--rose);
 }
 
 @keyframes soundWave {
@@ -94,7 +94,7 @@ svg,
     pointer-events: none;
     transform: scale(0);
     animation: tojiRipple 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.06));
+    background: var(--card);
     z-index: 10;
 }
 
@@ -149,7 +149,7 @@ svg,
 
 .bento-item.glass-card:hover {
     transform: translateY(-6px) scale(1.012);
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: color-mix(in srgb, var(--fg) 14%, transparent);
 }
 
 .bento-item svg {
@@ -157,7 +157,7 @@ svg,
 }
 
 .bento-item:hover svg {
-    color: var(--accent);
+    color: var(--rose);
     transform: scale(1.18) rotate(-6deg);
 }
 
@@ -170,7 +170,7 @@ svg,
 
 .project-card.glass-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: color-mix(in srgb, var(--fg) 16%, transparent);
 }
 
 .project-card:hover .project-number {
@@ -190,7 +190,7 @@ svg,
 .action-primary:hover {
     transform: translateY(-4px);
     box-shadow: 0 20px 50px var(--glow-color), 0 0 0 1px var(--primary);
-    background: linear-gradient(135deg, rgba(99, 38, 38, 0.34), rgba(156, 115, 115, 0.24)) !important;
+    background: var(--card) !important;
 }
 
 .action-secondary:hover,
@@ -208,8 +208,8 @@ svg,
     left: 0;
     z-index: 0;
     pointer-events: none;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
         inset 0 -10px 16px rgba(255, 255, 255, 0.03),
@@ -253,7 +253,7 @@ svg,
     border: 1.5px solid var(--glass-border);
     border-radius: 8px;
     padding: 0.7rem 0.9rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
     color: var(--text-main);
     font-family: inherit;
     font-size: 0.97rem;
@@ -266,7 +266,7 @@ svg,
 .contact-form select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
-    background: rgba(255, 255, 255, 0.07);
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
 
 .contact-form input.field-valid,
@@ -277,8 +277,8 @@ svg,
 
 .contact-form input.field-invalid,
 .contact-form textarea.field-invalid {
-    border-color: #ff6b6b !important;
-    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
     animation: fieldShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
@@ -302,7 +302,7 @@ svg,
     display: inline-block;
     width: 16px;
     height: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid color-mix(in srgb, var(--fg) 30%, transparent);
     border-top-color: var(--text-main);
     border-radius: 50%;
     animation: formSpinner 0.6s linear infinite;
@@ -366,7 +366,7 @@ body.tab-hidden .gradient-orb {
     height: 340px;
     top: -10%;
     left: -8%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 24%, transparent), transparent 65%);
+    background: var(--card);
     animation-duration: 24s;
 }
 
@@ -375,7 +375,7 @@ body.tab-hidden .gradient-orb {
     height: 260px;
     top: 30%;
     right: -5%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%);
+    background: var(--card);
     animation-duration: 19s;
     animation-direction: alternate-reverse;
 }
@@ -385,7 +385,7 @@ body.tab-hidden .gradient-orb {
     height: 230px;
     bottom: 10%;
     left: 25%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--mint) 18%, transparent), transparent 65%);
+    background: var(--card);
     animation-duration: 27s;
 }
 
@@ -438,12 +438,7 @@ body.tab-hidden .gradient-orb {
 }
 
 .skeleton-shimmer {
-    background: linear-gradient(
-        90deg,
-        rgba(255,255,255,0.05) 25%,
-        rgba(255,255,255,0.13) 50%,
-        rgba(255,255,255,0.05) 75%
-    );
+    background: var(--card);
     background-size: 800px 100%;
     animation: skeletonShimmer 1.4s ease-in-out infinite;
 }
@@ -558,7 +553,7 @@ body.tab-hidden .gradient-orb {
 .qr-frame:hover,
 .qr-frame:focus-within {
     box-shadow: 0 0 0 2px var(--primary), 0 0 32px var(--glow-color);
-    border-radius: 12px;
+    border-radius: 16px;
 }
 
 /* ─── Profile Photo Hover ─────────────────────────────────*/
@@ -704,7 +699,7 @@ body.page-transitioning .screen:not(.hero-screen) {
 .toji-lightbox img {
     max-width: min(90vw, 900px);
     max-height: 85vh;
-    border-radius: 10px;
+    border-radius: 16px;
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
     animation: lightboxZoom 0.35s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -778,7 +773,7 @@ body.page-transitioning .screen:not(.hero-screen) {
 
 .dock-btn:hover:not(.active) {
     transform: translateY(-3px);
-    color: var(--primary);
+    color: var(--rose);
 }
 
 /* ─── Floating Profile Badge ──────────────────────────────*/
@@ -795,7 +790,7 @@ body.page-transitioning .screen:not(.hero-screen) {
 :focus-visible {
     outline: 2px solid var(--primary) !important;
     outline-offset: 3px !important;
-    border-radius: 4px;
+    border-radius: 8px;
 }
 
 /* ─── Prefers Reduced Motion Override ────────────────────*/
@@ -849,7 +844,7 @@ body.page-transitioning .screen:not(.hero-screen) {
 
 /* ── Safety net before script.js fires ──────────────────────────*/
 body {
-    font-family: 'Caveat', cursive, system-ui, -apple-system, sans-serif;
+    font-family: var(--font);
 }
 
 /* ── Arabic: Aref Ruqaa — Ruqʿah handwriting script ─────────────*/
@@ -858,7 +853,7 @@ body.lang-ar input,
 body.lang-ar textarea,
 body.lang-ar select,
 body.lang-ar button {
-    font-family: 'Aref Ruqaa', cursive !important;
+    font-family: var(--font);
 }
 
 /* ── Size compensation: Caveat reads smaller than Outfit ─────────*/
@@ -904,9 +899,9 @@ body.lang-ar .project-card h3 {
 }
 
 .live-project-card {
-    background: var(--glass-strong, rgba(255,255,255,0.04));
+    background: var(--glass-strong, color-mix(in srgb, var(--fg) 4%, transparent));
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 22px;
     display: flex;
     flex-direction: column;
@@ -960,13 +955,13 @@ body.lang-ar .project-card h3 {
 
 .live-project-banner {
     display: inline-block;
-    background: var(--primary);
-    color: #000;
+    background: var(--accent);
+    color: #fff;
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 1.5px;
     padding: 3px 10px;
-    border-radius: 5px;
+    border-radius: 8px;
     align-self: flex-start;
 }
 
@@ -997,14 +992,14 @@ body.lang-ar .project-card h3 {
     font-size: 0.72rem;
     background: var(--glass-bg);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 8px;
     padding: 2px 9px;
     color: var(--muted);
 }
 
 .live-project-link {
     font-size: 0.8rem;
-    color: var(--primary);
+    color: var(--rose);
     text-decoration: none;
     font-weight: 600;
     align-self: flex-start;
@@ -1034,7 +1029,7 @@ body.lang-ar .project-card h3 {
     position: relative;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    border-radius: 1.4rem;
+    border-radius: 24px;
     padding: 1.4rem;
     display: flex;
     gap: 1.1rem;
@@ -1048,7 +1043,7 @@ body.lang-ar .project-card h3 {
 
 .song-card-modern:hover {
     transform: translateY(-4px) scale(1.01);
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: color-mix(in srgb, var(--fg) 16%, transparent);
     background: var(--glass-strong);
 }
 
@@ -1057,15 +1052,15 @@ body.lang-ar .project-card h3 {
     position: relative;
     width: 68px;
     height: 68px;
-    border-radius: 1rem;
+    border-radius: 16px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.9rem;
     z-index: 1;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
 }
 
 .song-modern-emoji {
@@ -1090,7 +1085,7 @@ body.lang-ar .project-card h3 {
 .song-eq-bars span {
     width: 2.5px;
     border-radius: 2px;
-    background: rgba(255,255,255,0.7);
+    background: color-mix(in srgb, var(--fg) 70%, transparent);
     animation: eqBeat 0.9s ease-in-out infinite;
 }
 .song-eq-bars span:nth-child(1) { height: 5px;  animation-delay: 0s; }
@@ -1131,9 +1126,9 @@ body.lang-ar .project-card h3 {
     flex-shrink: 0;
     font-size: 0.62rem;
     padding: 0.12rem 0.5rem;
-    border-radius: 2rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 32px;
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
     color: var(--text-muted);
     white-space: nowrap;
 }
@@ -1169,8 +1164,8 @@ body.lang-ar .project-card h3 {
     align-items: center;
     justify-content: center;
     color: var(--text-main);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.2s, background 0.2s, border-color 0.2s;
@@ -1178,8 +1173,8 @@ body.lang-ar .project-card h3 {
 
 .song-pill:hover {
     transform: scale(1.08);
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.18);
+    background: color-mix(in srgb, var(--fg) 9%, transparent);
+    border-color: color-mix(in srgb, var(--fg) 18%, transparent);
 }
 
 @media (max-width: 480px) {
@@ -1212,9 +1207,9 @@ body.lang-ar .project-card h3 {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     padding: 1.1rem;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     backdrop-filter: blur(3px) saturate(140%);
     -webkit-backdrop-filter: blur(3px) saturate(140%);
 }
@@ -1247,9 +1242,9 @@ body.lang-ar .project-card h3 {
     align-items: center;
     gap: 6px;
     padding: 10px 4px 8px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     backdrop-filter: blur(3px) saturate(140%);
     -webkit-backdrop-filter: blur(3px) saturate(140%);
     cursor: pointer;
@@ -1259,10 +1254,10 @@ body.lang-ar .project-card h3 {
     transition: background 0.18s, border-color 0.18s, transform 0.18s;
 }
 
-.accent-tile:hover { background: rgba(255, 255, 255, 0.06); transform: translateY(-2px); }
+.accent-tile:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); transform: translateY(-2px); }
 .accent-tile.active {
-    border-color: rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.07);
+    border-color: color-mix(in srgb, var(--fg) 28%, transparent);
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
     color: var(--text-main);
 }
 
@@ -1270,14 +1265,14 @@ body.lang-ar .project-card h3 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--primary, #632626);
+    background: var(--primary, var(--accent));
     box-shadow: 0 0 10px currentColor;
 }
 
-.accent-tile.orange  .accent-tile-dot { background: #ff7a3d; box-shadow: 0 0 10px #ff7a3d66; }
-.accent-tile.green   .accent-tile-dot { background: #5ee2a0; box-shadow: 0 0 10px #5ee2a066; }
-.accent-tile.violet  .accent-tile-dot { background: #a78bfa; box-shadow: 0 0 10px #a78bfa66; }
-.accent-tile.gold    .accent-tile-dot { background: #f6c95f; box-shadow: 0 0 10px #f6c95f66; }
+.accent-tile.orange  .accent-tile-dot { background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent); }
+.accent-tile.green   .accent-tile-dot { background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent); }
+.accent-tile.violet  .accent-tile-dot { background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent); }
+.accent-tile.gold    .accent-tile-dot { background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent); }
 
 /* Preset grid */
 .preset-grid {
@@ -1288,9 +1283,9 @@ body.lang-ar .project-card h3 {
 
 .preset-card {
     padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     backdrop-filter: blur(3px) saturate(140%);
     -webkit-backdrop-filter: blur(3px) saturate(140%);
     color: var(--text-muted);
@@ -1306,25 +1301,25 @@ body.lang-ar .project-card h3 {
 }
 
 .preset-card:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
     color: var(--text-main);
     transform: translateY(-1px);
 }
 
 .preset-card.active {
-    border-color: rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.07);
+    border-color: color-mix(in srgb, var(--fg) 28%, transparent);
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
     color: var(--text-main);
 }
 
 .preset-card-shuffle {
     grid-column: 1 / -1;
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border-color: color-mix(in srgb, var(--fg) 10%, transparent);
     color: var(--text-muted);
 }
 
-.preset-card-shuffle:hover { background: rgba(255, 255, 255, 0.07); }
+.preset-card-shuffle:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); }
 
 .preset-card svg { width: 13px; height: 13px; }
 
@@ -1360,7 +1355,7 @@ body.lang-ar .project-card h3 {
     align-items: center;
     gap: 8px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
 .wip-col-dot {
@@ -1369,9 +1364,9 @@ body.lang-ar .project-card h3 {
     border-radius: 50%;
     flex-shrink: 0;
 }
-.wip-col-dot.next     { background: rgba(255,255,255,0.3); }
-.wip-col-dot.progress { background: #facc15; box-shadow: 0 0 8px #facc1566; animation: wipPulse 2s ease-in-out infinite; }
-.wip-col-dot.done     { background: #4ade80; }
+.wip-col-dot.next     { background: color-mix(in srgb, var(--fg) 30%, transparent); }
+.wip-col-dot.progress { background: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 40%, transparent); animation: wipPulse 2s ease-in-out infinite; }
+.wip-col-dot.done     { background: var(--accent); }
 
 @keyframes wipPulse {
     0%, 100% { opacity: 1; }
@@ -1390,7 +1385,7 @@ body.lang-ar .project-card h3 {
 .wip-col-count {
     font-size: 0.7rem;
     background: var(--glass-strong);
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 1px 8px;
     color: var(--text-muted);
 }
@@ -1400,7 +1395,7 @@ body.lang-ar .project-card h3 {
 .wip-card {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    border-radius: 10px;
+    border-radius: 16px;
     padding: 10px 12px;
     animation: wipCardIn 0.25s ease both;
 }
@@ -1438,7 +1433,7 @@ body.lang-ar .project-card h3 {
     align-items: center;
     gap: 4px;
     font-size: 0.7rem;
-    color: var(--primary, #632626);
+    color: var(--primary, var(--rose));
     text-decoration: none;
     margin-top: 6px;
     opacity: 0.8;
@@ -1456,14 +1451,14 @@ body.lang-ar .project-card h3 {
 
 /* Trigger button */
 .action-btn.action-ai {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
     color: var(--text-main);
     gap: 7px;
 }
 .action-btn.action-ai:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+    border-color: color-mix(in srgb, var(--fg) 20%, transparent);
 }
 
 /* Overlay */
@@ -1486,7 +1481,7 @@ body.lang-ar .project-card h3 {
     width: min(400px, 100%);
     max-height: 78vh;
     background: rgba(20, 20, 24, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
     border-radius: 24px;
     display: flex;
     flex-direction: column;
@@ -1498,7 +1493,7 @@ body.lang-ar .project-card h3 {
 /* blur only kicks in once the pop-in animation is done — animating a
    backdrop-filter layer every frame is what was hanging low-end/mobile GPUs */
 .ai-chat-panel.settled {
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     backdrop-filter: blur(3px) saturate(140%);
     -webkit-backdrop-filter: blur(3px) saturate(140%);
 }
@@ -1517,7 +1512,7 @@ body.ai-chat-open .floating-dock {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%);
+    background: var(--card);
     z-index: 0;
 }
 .ai-chat-panel > * { position: relative; z-index: 1; }
@@ -1546,15 +1541,15 @@ body.ai-chat-open .floating-dock {
     justify-content: space-between;
     gap: 10px;
     padding: 16px 16px 15px;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255,255,255,0.10);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
     flex-shrink: 0;
     position: relative;
 }
 .ai-chat-header::after {
     content: '';
     position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    background: var(--card);
 }
 .ai-chat-header-info { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
@@ -1564,21 +1559,21 @@ body.ai-chat-open .floating-dock {
     border-radius: 50%;
     object-fit: cover;
     display: block;
-    border: 2px solid rgba(255,255,255,0.16);
+    border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent);
     box-shadow: 0 0 0 4px rgba(255,255,255,0.05), 0 4px 14px rgba(0,0,0,0.35);
 }
 .ai-chat-avatar-fallback {
     display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, var(--primary, #632626), #807575);
-    color: #05060a; font-weight: 900; font-size: 1.05rem;
+    background: var(--card);
+    color: var(--fg); font-weight: 900; font-size: 1.05rem;
 }
 .ai-chat-avatar-dot {
     position: absolute; right: -1px; bottom: -1px;
     width: 12px; height: 12px;
     border-radius: 50%;
-    background: #34e07a;
-    border: 2.5px solid #14161f;
-    box-shadow: 0 0 8px rgba(52,224,122,0.6);
+    background: var(--accent);
+    border: 2.5px solid var(--line);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .ai-chat-title { font-size: 0.95rem; font-weight: 800; margin: 0; color: #fff; letter-spacing: -0.01em; }
@@ -1595,7 +1590,7 @@ body.ai-chat-open .floating-dock {
 
 .ai-chat-close {
     width: 30px; height: 30px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
     background: rgba(40,40,44,0.6);
     color: rgba(255,255,255,0.6);
     cursor: pointer;
@@ -1603,12 +1598,12 @@ body.ai-chat-open .floating-dock {
     transition: background 0.15s, color 0.15s, transform 0.15s;
     flex-shrink: 0;
 }
-.ai-chat-close:hover { background: rgba(255,90,90,0.16); color: #ff8080; transform: rotate(90deg); }
+.ai-chat-close:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--rose); transform: rotate(90deg); }
 .ai-chat-close svg { width: 14px; height: 14px; }
 
 .ai-chat-edit-name-btn {
     width: 30px; height: 30px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
     background: rgba(40,40,44,0.6);
     color: rgba(255,255,255,0.6);
     cursor: pointer;
@@ -1616,7 +1611,7 @@ body.ai-chat-open .floating-dock {
     transition: background 0.15s, color 0.15s, transform 0.15s;
     flex-shrink: 0;
 }
-.ai-chat-edit-name-btn:hover { background: rgba(255,255,255,0.14); color: #fff; transform: scale(1.08); }
+.ai-chat-edit-name-btn:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); color: #fff; transform: scale(1.08); }
 .ai-chat-edit-name-btn svg { width: 14px; height: 14px; }
 
 /* Messages */
@@ -1628,13 +1623,11 @@ body.ai-chat-open .floating-dock {
     flex-direction: column;
     gap: 12px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,0.12) transparent;
-    background:
-        radial-gradient(circle at 15% 0%, rgba(255,255,255,0.035), transparent 45%),
-        radial-gradient(circle at 85% 100%, rgba(255,255,255,0.03), transparent 45%);
+    scrollbar-color: color-mix(in srgb, var(--fg) 12%, transparent) transparent;
+    background: var(--card);
 }
 .ai-chat-messages::-webkit-scrollbar { width: 5px; }
-.ai-chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
+.ai-chat-messages::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 16px; }
 
 .ai-msg {
     max-width: 84%;
@@ -1653,8 +1646,8 @@ body.ai-chat-open .floating-dock {
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
-    border: 1.5px solid rgba(255,255,255,0.16);
-    background: linear-gradient(135deg, var(--primary,#632626), #807575);
+    border: 1.5px solid color-mix(in srgb, var(--fg) 16%, transparent);
+    background: var(--card);
 }
 .ai-msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -1674,10 +1667,10 @@ body.ai-chat-open .floating-dock {
     transition: background 0.15s ease, color 0.15s ease;
 }
 .ai-msg-action svg { width: 13px; height: 13px; }
-.ai-msg-action:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); }
-.ai-msg-action.done { color: #3ddc97; }
-.ai-msg-action[data-act="up"].active   { color: #3ddc97; }
-.ai-msg-action[data-act="down"].active { color: #ff6b6b; }
+.ai-msg-action:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); color: rgba(255,255,255,0.8); }
+.ai-msg-action.done { color: var(--rose); }
+.ai-msg-action[data-act="up"].active   { color: var(--rose); }
+.ai-msg-action[data-act="down"].active { color: var(--rose); }
 
 .ai-msg p {
     font-size: 0.85rem;
@@ -1690,17 +1683,17 @@ body.ai-chat-open .floating-dock {
     text-align: right;
 }
 .ai-msg.user p {
-    background: linear-gradient(135deg, var(--primary,#632626), #9c7373);
-    color: #05060a;
+    background: var(--card);
+    color: var(--fg);
     font-weight: 600;
-    border-bottom-right-radius: 5px;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary, #632626) 35%, transparent);
+    border-bottom-right-radius: 8px;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary, var(--accent)) 35%, transparent);
 }
 .ai-msg.ai p {
-    background: rgba(255,255,255,0.12);
+    background: color-mix(in srgb, var(--fg) 12%, transparent);
     color: rgba(255,255,255,0.92);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-bottom-left-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    border-bottom-left-radius: 8px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.18) inset, 0 1px 0 rgba(255,255,255,0.08) inset;
 }
 
@@ -1708,7 +1701,7 @@ body.ai-chat-open .floating-dock {
 .ai-msg.typing p { display: flex; gap: 5px; align-items: center; padding: 12px 16px; }
 .ai-msg.typing p span {
     width: 6px; height: 6px; border-radius: 50%;
-    background: rgba(255,255,255,0.5);
+    background: color-mix(in srgb, var(--fg) 50%, transparent);
     animation: typDot 1.1s ease-in-out infinite;
 }
 .ai-msg.typing p span:nth-child(2) { animation-delay: 0.18s; }
@@ -1730,9 +1723,9 @@ body.ai-chat-open .floating-dock {
 .bot-choice-btn {
     width: 100%;
     padding: 11px 15px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
     color: rgba(255,255,255,0.88);
     font-size: 0.84rem; font-weight: 600; font-family: inherit;
     text-align: right; cursor: pointer;
@@ -1744,8 +1737,8 @@ body.ai-chat-open .floating-dock {
 .bot-choice-btn:nth-child(4) { animation-delay: 0.12s; }
 @keyframes choiceIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
 .bot-choice-btn:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: var(--primary, #632626);
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+    border-color: var(--primary, var(--accent));
     transform: translateX(-3px);
     color: #fff;
 }
@@ -1754,31 +1747,31 @@ body.ai-chat-open .floating-dock {
 .bot-input-row {
     display: flex; gap: 8px;
     padding: 12px 16px 16px;
-    border-top: 1px solid rgba(255,255,255,0.10);
+    border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
     flex-shrink: 0;
 }
 .ai-chat-input {
     flex: 1;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 14px;
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+    border-radius: 16px;
     padding: 10px 14px;
     color: #fff; font-size: 0.85rem; font-family: inherit;
     outline: none;
     transition: border-color 0.15s, background 0.15s;
 }
-.ai-chat-input:focus { border-color: var(--primary, #632626); background: rgba(255,255,255,0.1); }
+.ai-chat-input:focus { border-color: var(--primary, var(--accent)); background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .ai-chat-input::placeholder { color: rgba(255,255,255,0.35); }
 .ai-chat-input:disabled { opacity: 0.55; cursor: not-allowed; }
 .ai-chat-send {
     width: 40px; height: 40px;
-    border-radius: 14px;
+    border-radius: 16px;
     border: none;
-    background: linear-gradient(135deg, var(--primary,#632626), #9c7373);
-    color: #05060a;
+    background: var(--card);
+    color: var(--fg);
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary, #632626) 40%, transparent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary, var(--accent)) 40%, transparent);
     transition: filter 0.15s, transform 0.15s;
     flex-shrink: 0;
 }
@@ -1787,7 +1780,7 @@ body.ai-chat-open .floating-dock {
 .ai-chat-send svg { width: 15px; height: 15px; }
 
 @media (max-width: 480px) {
-    .ai-chat-panel { border-radius: 22px 22px 0 0; }
+    .ai-chat-panel { border-radius: 24px 24px 0 0; }
     .ai-chat-overlay { padding: 0; align-items: flex-end; }
 }
 
@@ -1795,7 +1788,7 @@ body.ai-chat-open .floating-dock {
    فكانت نصوصه وأزراره بتختفي فوق خلفية فاتحة. الكتلة دي بتقلبهم
    لألوان غامقة متباينة بنفس منطق باقي الموقع في الوضع الفاتح. */
 .light-theme .ai-chat-header { background: rgba(58,52,40,0.04); border-bottom-color: rgba(28,28,30,0.12); }
-.light-theme .ai-chat-header::after { background: linear-gradient(90deg, transparent, rgba(28,28,30,0.14), transparent); }
+.light-theme .ai-chat-header::after { background: var(--card); }
 .light-theme .ai-chat-avatar { border-color: rgba(28,28,30,0.14); box-shadow: 0 0 0 4px rgba(28,28,30,0.04), 0 4px 14px rgba(20,24,32,0.12); }
 .light-theme .ai-chat-title { color: var(--text-main); }
 .light-theme .ai-chat-sub { color: var(--text-muted); }
@@ -1810,9 +1803,7 @@ body.ai-chat-open .floating-dock {
 .light-theme .ai-chat-close:hover { background: rgba(58,52,40,0.1); color: var(--text-main); }
 .light-theme .ai-chat-messages {
     scrollbar-color: rgba(28,28,30,0.18) transparent;
-    background:
-        radial-gradient(circle at 15% 0%, rgba(28,28,30,0.025), transparent 45%),
-        radial-gradient(circle at 85% 100%, rgba(28,28,30,0.02), transparent 45%);
+    background: var(--card);
 }
 .light-theme .ai-chat-messages::-webkit-scrollbar-thumb { background: rgba(28,28,30,0.18); }
 .light-theme .ai-msg-avatar { border-color: rgba(28,28,30,0.14); }
@@ -1867,7 +1858,7 @@ body.ai-chat-open .floating-dock {
     align-items: center;
     gap: 10px;
     padding: 18px 14px 16px;
-    border-radius: 20px;
+    border-radius: 24px;
     text-decoration: none;
     overflow: hidden;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1882,12 +1873,12 @@ body.ai-chat-open .floating-dock {
     border-radius: 50%;
     overflow: hidden;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
     flex-shrink: 0;
 }
 .link-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.link-card-media-icon svg { width: 24px; height: 24px; color: var(--primary, #632626); }
+.link-card-media-icon svg { width: 24px; height: 24px; color: var(--primary, var(--rose)); }
 
 .link-card-name {
     font-size: 0.86rem;
@@ -1927,9 +1918,9 @@ body.ai-chat-open .floating-dock {
     font-weight: 700;
     cursor: pointer;
     color: var(--text-main, #fff);
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
-.connect-copy-btn:hover { border-color: var(--primary, #632626); }
+.connect-copy-btn:hover { border-color: var(--primary, var(--accent)); }
 .connect-copy-icon svg,
 .connect-copy-check svg { width: 15px; height: 15px; }
 
@@ -1970,7 +1961,7 @@ body.ai-chat-open .floating-dock {
         overflow: visible !important;
         padding: clamp(0.3rem, 1.6vh, 0.45rem) !important;
         gap: clamp(0.15rem, 1.1vh, 0.4rem) !important;
-        border-radius: 20px !important;
+        border-radius: 24px !important;
         box-shadow: 0 -2px 32px rgba(0, 0, 0, 0.3), var(--shadow) !important;
     }
 
@@ -1980,7 +1971,7 @@ body.ai-chat-open .floating-dock {
         max-height: 40px !important;
         min-width: 0 !important;
         width: 38px !important;
-        border-radius: 12px !important;
+        border-radius: 16px !important;
         transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
                     background 0.22s ease,
                     color 0.22s ease !important;
@@ -2012,7 +2003,7 @@ body.ai-chat-open .floating-dock {
    ============================================================ */
 .guestbook-form {
     padding: 1.1rem;
-    border-radius: 20px;
+    border-radius: 24px;
     margin-bottom: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -2028,8 +2019,8 @@ body.ai-chat-open .floating-dock {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     font-size: 1.05rem;
     display: flex;
     align-items: center;
@@ -2040,7 +2031,7 @@ body.ai-chat-open .floating-dock {
 }
 
 .guestbook-mood:hover { opacity: 0.85; transform: translateY(-1px); }
-.guestbook-mood.active { opacity: 1; border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.07); }
+.guestbook-mood.active { opacity: 1; border-color: color-mix(in srgb, var(--fg) 28%, transparent); background: color-mix(in srgb, var(--fg) 7%, transparent); }
 
 .guestbook-form-row {
     display: flex;
@@ -2052,9 +2043,9 @@ body.ai-chat-open .floating-dock {
     flex: 1;
     width: 100%;
     padding: 0.7rem 0.9rem;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.09);
-    background: rgba(255,255,255,0.03);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     color: var(--text-main);
     font-size: 0.9rem;
     font-family: inherit;
@@ -2066,7 +2057,7 @@ body.ai-chat-open .floating-dock {
 .guestbook-form textarea:focus {
     outline: none;
     border-color: var(--primary);
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
 
 .guestbook-submit {
@@ -2074,9 +2065,9 @@ body.ai-chat-open .floating-dock {
     align-items: center;
     gap: 8px;
     padding: 0.7rem 1.1rem;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
     color: var(--text-main);
     font-weight: 700;
     font-size: 0.86rem;
@@ -2085,7 +2076,7 @@ body.ai-chat-open .floating-dock {
     transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
 }
 
-.guestbook-submit:hover:not(:disabled) { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+.guestbook-submit:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 10%, transparent); transform: translateY(-1px); }
 .guestbook-submit:disabled { opacity: 0.55; cursor: not-allowed; }
 .guestbook-submit svg { width: 15px; height: 15px; }
 
@@ -2177,17 +2168,17 @@ body.ai-chat-open .floating-dock {
     gap: 5px;
     padding: 5px 11px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.09);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     color: var(--text-muted);
     font-size: 0.8rem;
     cursor: pointer;
     transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-.reaction-btn:hover { background: rgba(255,255,255,0.07); transform: translateY(-1px); }
+.reaction-btn:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); transform: translateY(-1px); }
 .reaction-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.reaction-btn.active { border-color: rgba(255,255,255,0.26); background: rgba(255,255,255,0.08); color: var(--text-main); }
+.reaction-btn.active { border-color: color-mix(in srgb, var(--fg) 26%, transparent); background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--text-main); }
 .reaction-count { font-weight: 700; font-variant-numeric: tabular-nums; display: inline-block; }
 
 .reaction-btn.is-popping {
@@ -2206,19 +2197,19 @@ body.ai-chat-open .floating-dock {
     height: 30px;
     margin-inline-start: auto;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.09);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     color: var(--text-muted);
     cursor: pointer;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
-.bookmark-btn:hover { background: rgba(255,255,255,0.07); transform: translateY(-1px); }
+.bookmark-btn:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); transform: translateY(-1px); }
 .bookmark-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .bookmark-btn svg { width: 14px; height: 14px; }
-.bookmark-btn.active { border-color: #cbb98a; background: rgba(203,185,138,0.14); color: #cbb98a; }
+.bookmark-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--rose); }
 .light-theme .bookmark-btn { border-color: rgba(28,28,30,0.14); background: rgba(58,52,40,0.05); color: var(--text-muted); }
 .light-theme .bookmark-btn:hover { background: rgba(58,52,40,0.1); }
-.light-theme .bookmark-btn.active { border-color: #8a6d3a; background: rgba(138,109,58,0.12); color: #8a6d3a; }
+.light-theme .bookmark-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--rose); }
 
 @keyframes reactionPop {
     0% { transform: scale(1); }
@@ -2239,7 +2230,7 @@ body.ai-chat-open .floating-dock {
     right: 8px;
     font-size: 0.72rem;
     font-weight: 800;
-    color: var(--mint);
+    color: var(--rose);
     opacity: 0;
     pointer-events: none;
     transform: translateY(0) scale(0.8);
@@ -2264,15 +2255,15 @@ body.ai-chat-open .floating-dock {
     gap: 7px;
     padding: 7px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
     color: var(--text-muted);
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
 }
-.guestbook-wall-btn:hover { background: rgba(255,255,255,0.07); color: var(--text-main); }
+.guestbook-wall-btn:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--text-main); }
 .guestbook-wall-btn svg { width: 15px; height: 15px; }
 
 /* ============================================================
@@ -2305,7 +2296,7 @@ body.ai-chat-open .floating-dock {
     gap: 12px;
     padding: 2rem 2.5rem;
     border-radius: 24px;
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
     background: rgba(20,20,22,0.7);
     text-align: center;
     transform: scale(0.85);
@@ -2322,7 +2313,7 @@ body.ai-chat-open .floating-dock {
 }
 
 .easter-egg-card p {
-    color: #f7f5ef;
+    color: var(--fg);
     font-weight: 700;
     font-size: 1.05rem;
     margin: 0;
@@ -2350,9 +2341,7 @@ body.domain-expansion::before {
     inset: 0;
     z-index: 9990;
     pointer-events: none;
-    background:
-        radial-gradient(circle at 50% 45%, transparent 20%, rgba(10, 0, 24, 0.55) 78%),
-        linear-gradient(180deg, rgba(76, 29, 149, 0.1), transparent 40%);
+    background: var(--bg);
     animation: domainVignetteIn 0.6s ease both;
 }
 
@@ -2377,7 +2366,7 @@ body.domain-reverting::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle, rgba(76, 29, 149, 0.32), rgba(4, 0, 12, 0.78));
+    background: var(--bg);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
@@ -2406,13 +2395,13 @@ body.domain-reverting::before {
     font-size: clamp(2.6rem, 9vw, 4.4rem);
     font-weight: 800;
     letter-spacing: 0.12em;
-    color: #e9d5ff;
-    text-shadow: 0 0 24px rgba(168, 85, 247, 0.75), 0 0 60px rgba(124, 58, 237, 0.5);
+    color: var(--rose);
+    text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 75%, transparent), 0 0 60px color-mix(in srgb, var(--accent) 50%, transparent);
     animation: domainKanjiPulse 1.4s ease-in-out infinite;
 }
 
 .domain-card p {
-    color: #d8b4fe;
+    color: var(--rose);
     font-weight: 600;
     letter-spacing: 0.04em;
     margin: 0;
@@ -2425,14 +2414,14 @@ body.domain-reverting::before {
 
 /* ==================== زعزع Tour ==================== */
 .zaza-tour-highlight {
-    outline: 2px solid rgba(110, 198, 255, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 6px;
-    border-radius: 18px;
+    border-radius: 16px;
     animation: zazaTourPulse 1.6s ease-in-out infinite;
 }
 @keyframes zazaTourPulse {
-    0%, 100% { outline-color: rgba(110, 198, 255, 0.35); }
-    50%      { outline-color: rgba(110, 198, 255, 0.75); }
+    0%, 100% { outline-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+    50%      { outline-color: color-mix(in srgb, var(--accent) 75%, transparent); }
 }
 
 .zaza-tour-card {
@@ -2445,9 +2434,9 @@ body.domain-reverting::before {
     display: flex;
     gap: 12px;
     padding: 14px 16px;
-    border-radius: 20px;
+    border-radius: 24px;
     background: rgba(20, 20, 24, 0.72);
-    border: 1px solid var(--glass-border, rgba(255,255,255,0.12));
+    border: 1px solid var(--glass-border, color-mix(in srgb, var(--fg) 12%, transparent));
     backdrop-filter: blur(3px) saturate(140%);
     -webkit-backdrop-filter: blur(3px) saturate(140%);
     box-shadow: 0 20px 50px rgba(0,0,0,0.4);
@@ -2465,7 +2454,7 @@ body.domain-reverting::before {
     width: 38px; height: 38px;
     border-radius: 50%;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.16);
+    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
 }
 .zaza-tour-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .zaza-tour-body { flex: 1; min-width: 0; }
@@ -2491,8 +2480,8 @@ body.domain-reverting::before {
 }
 .zaza-tour-nav { display: flex; gap: 8px; }
 .zaza-tour-btn {
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.06);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
     color: rgba(255,255,255,0.85);
     font-size: 0.78rem;
     font-weight: 600;
@@ -2501,14 +2490,14 @@ body.domain-reverting::before {
     cursor: pointer;
     transition: background 0.15s ease, opacity 0.15s ease;
 }
-.zaza-tour-btn:hover { background: rgba(255,255,255,0.14); }
+.zaza-tour-btn:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); }
 .zaza-tour-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .zaza-tour-btn.primary {
-    background: #6ec6ff;
-    border-color: #6ec6ff;
-    color: #06131f;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--fg);
 }
-.zaza-tour-btn.primary:hover { background: #86d2ff; }
+.zaza-tour-btn.primary:hover { background: var(--accent); }
 .zaza-tour-skip {
     background: none;
     border: none;
@@ -2518,7 +2507,7 @@ body.domain-reverting::before {
 }
 
 .light-theme .zaza-tour-card {
-    background: rgba(255,255,255,0.85);
+    background: color-mix(in srgb, var(--fg) 85%, transparent);
     border-color: rgba(58,52,40,0.14);
 }
 .light-theme .zaza-tour-text { color: rgba(30,25,15,0.88); }
@@ -2546,7 +2535,7 @@ body.domain-reverting::before {
     padding: 8px 18px;
     border-radius: 999px;
     background: rgba(20, 20, 24, 0.65);
-    border: 1px solid var(--glass-border, rgba(255,255,255,0.12));
+    border: 1px solid var(--glass-border, color-mix(in srgb, var(--fg) 12%, transparent));
     backdrop-filter: blur(3px) saturate(140%);
     -webkit-backdrop-filter: blur(3px) saturate(140%);
     font-size: 0.78rem;
@@ -2554,10 +2543,10 @@ body.domain-reverting::before {
     white-space: nowrap;
     overflow: hidden;
 }
-.activity-ticker svg { width: 13px; height: 13px; color: #6ec6ff; flex-shrink: 0; animation: activityPulse 1.8s ease-in-out infinite; }
+.activity-ticker svg { width: 13px; height: 13px; color: var(--rose); flex-shrink: 0; animation: activityPulse 1.8s ease-in-out infinite; }
 @keyframes activityPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .activity-ticker-text { overflow: hidden; text-overflow: ellipsis; transition: opacity 0.22s ease; }
-.light-theme .activity-ticker { background: rgba(255,255,255,0.85); color: rgba(30,25,15,0.85); border-color: rgba(58,52,40,0.14); }
+.light-theme .activity-ticker { background: color-mix(in srgb, var(--fg) 85%, transparent); color: rgba(30,25,15,0.85); border-color: rgba(58,52,40,0.14); }
 
 @media (max-width: 640px) {
     .activity-ticker { top: 76px; font-size: 0.72rem; padding: 7px 14px; }

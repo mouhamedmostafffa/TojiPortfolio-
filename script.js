@@ -1496,7 +1496,7 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.height = height;
         const context = canvas.getContext('2d');
 
-        context.fillStyle = '#0a0a0b';
+        context.fillStyle = '#0c0b0c';
         context.fillRect(0, 0, width, height);
 
         context.strokeStyle = 'rgba(255,255,255,0.06)';
@@ -1505,11 +1505,11 @@ document.addEventListener('DOMContentLoaded', () => {
             context.beginPath(); context.moveTo(x, 0); context.lineTo(x, height); context.stroke();
         }
 
-        context.fillStyle = '#f7f5ef';
+        context.fillStyle = '#ece7e1';
         context.font = '900 44px Arial, sans-serif';
         context.fillText(`${profileNickname} — ${t('guestbook.eyebrow')}`, 60, 90);
 
-        context.fillStyle = '#8b8f98';
+        context.fillStyle = '#9d978f';
         context.font = '600 24px Arial, sans-serif';
         context.fillText(t('guestbook.title'), 60, 130);
 
@@ -1522,22 +1522,22 @@ document.addEventListener('DOMContentLoaded', () => {
             context.stroke();
 
             context.font = '40px Arial, sans-serif';
-            context.fillStyle = '#f7f5ef';
+            context.fillStyle = '#ece7e1';
             context.fillText(entry.mood || '💬', 92, y + 66);
 
             context.font = '900 26px Arial, sans-serif';
-            context.fillStyle = '#f7f5ef';
+            context.fillStyle = '#ece7e1';
             context.fillText(entry.name, 150, y + 42);
 
             context.font = '400 24px Arial, sans-serif';
-            context.fillStyle = '#a7acb7';
+            context.fillStyle = '#9d978f';
             const msg = entry.message.length > 68 ? entry.message.slice(0, 68) + '…' : entry.message;
             context.fillText(msg, 150, y + 78);
 
             y += rowH;
         });
 
-        context.fillStyle = '#6d7178';
+        context.fillStyle = '#625e59';
         context.font = '600 22px Arial, sans-serif';
         context.fillText(getProfileUrl().replace(/^https?:\/\//, ''), 60, height - 32);
 
@@ -2084,7 +2084,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body.classList.toggle('dark-theme', !isLight);
         localStorage.setItem('toji_theme', theme);
         themeToggle?.setAttribute('aria-label', isLight ? t('theme.toDark') : t('theme.toLight'));
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f7f5ef' : '#050506');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#ece7e1' : '#050506');
 
         // ✅ إعادة تطبيق ألوان البريست/الأكسنت الحالية — عشان تتحول لنسخة تناسب
         // الوضع الجديد (فاتح/غامق) بدل ما تفضل عالقة على ألوان الوضع القديم
@@ -2845,7 +2845,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             canvas.width = canvasSize;
             canvas.height = canvasSize;
-            context.fillStyle = '#f7f5ef';
+            context.fillStyle = '#ece7e1';
             context.fillRect(0, 0, canvasSize, canvasSize);
             context.fillStyle = '#050506';
 
@@ -2884,7 +2884,7 @@ document.addEventListener('DOMContentLoaded', () => {
             margin: 1,
             color: {
                 dark: '#050506',
-                light: '#f7f5ef'
+                light: '#ece7e1'
             }
         }, (error) => {
             if (error) {
@@ -3010,22 +3010,22 @@ document.addEventListener('DOMContentLoaded', () => {
         context.font = '900 34px Arial, sans-serif';
         context.fillText(`${profileName.toUpperCase()} / ${profileNickname}`, 122, 142);
 
-        context.fillStyle = '#f7f5ef';
+        context.fillStyle = '#ece7e1';
         context.font = '900 92px Arial, sans-serif';
         context.fillText(shareConfig.title || profileNickname, 122, 265);
 
-        context.fillStyle = '#a7acb7';
+        context.fillStyle = '#9d978f';
         context.font = '700 34px Arial, sans-serif';
         context.fillText(shareConfig.subtitle || t('share.profileText'), 122, 330);
         context.fillText(shareConfig.handle || socials.instagram.replace('https://instagram.com/', '@'), 122, 382);
 
         const qrImage = await canvasToImage(qrCanvas);
-        context.fillStyle = '#f7f5ef';
+        context.fillStyle = '#ece7e1';
         roundRect(context, 824, 142, 236, 236, 12);
         context.fill();
         if (qrImage) context.drawImage(qrImage, 840, 158, 204, 204);
 
-        context.fillStyle = '#f7f5ef';
+        context.fillStyle = '#ece7e1';
         context.font = '900 30px Arial, sans-serif';
         context.textAlign = 'center';
         context.fillText(shareConfig.scanLabel || 'Scan to connect', 942, 430);
@@ -3035,7 +3035,7 @@ document.addEventListener('DOMContentLoaded', () => {
         context.beginPath();
         context.arc(706, 300, 82, 0, Math.PI * 2);
         context.fill();
-        context.fillStyle = '#f7f5ef';
+        context.fillStyle = '#ece7e1';
         context.font = '900 54px Arial, sans-serif';
         context.textAlign = 'center';
         context.fillText(profileNickname, 706, 316);

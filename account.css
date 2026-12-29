@@ -61,7 +61,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary), var(--mint));
+    background: var(--card);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
@@ -78,7 +78,7 @@
 .toji-account-points {
     font-size: 0.72rem;
     font-weight: 700;
-    color: var(--primary);
+    color: var(--rose);
     background: var(--glow-color);
     padding: 2px 7px;
     border-radius: 999px;
@@ -93,7 +93,7 @@
     min-width: 180px;
     background: var(--glass-strong);
     border: 1px solid var(--glass-border);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 6px;
     box-shadow: var(--shadow);
     backdrop-filter: blur(20px);
@@ -111,11 +111,11 @@
     font-family: inherit;
     font-size: 0.85rem;
     text-align: start;
-    border-radius: 9px;
+    border-radius: 8px;
     cursor: pointer;
     text-decoration: none;
 }
-.toji-account-menu-item:hover { background: var(--glass-bg); color: var(--primary); }
+.toji-account-menu-item:hover { background: var(--glass-bg); color: var(--rose); }
 .toji-account-menu-item svg { width: 15px; height: 15px; }
 
 /* ── Auth modal overlay ── */
@@ -143,10 +143,10 @@
     max-height: 92vh;
     display: grid;
     grid-template-columns: 0.85fr 1fr;
-    border-radius: 26px;
+    border-radius: 24px;
     overflow: hidden;
-    background: #101113;
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
     box-shadow: 0 30px 80px rgba(0,0,0,0.55);
     transform: translateY(14px) scale(.98);
     transition: transform .25s ease;
@@ -161,10 +161,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    background:
-        radial-gradient(circle at 20% 15%, rgba(99,38,38,0.45), transparent 55%),
-        radial-gradient(circle at 85% 85%, rgba(156,115,115,0.28), transparent 50%),
-        #0a0a0c;
+    background: var(--card);
 }
 .toji-auth-visual-orb {
     position: absolute;
@@ -172,32 +169,32 @@
     filter: blur(2px);
     opacity: 0.85;
 }
-.toji-auth-visual-orb-1 { width: 26px; height: 26px; top: 14%; inset-inline-start: 18%; background: radial-gradient(circle at 35% 30%, #cbb98a, #8a6d3a); }
-.toji-auth-visual-orb-2 { width: 46px; height: 46px; bottom: 20%; inset-inline-end: 12%; background: radial-gradient(circle at 35% 30%, #9c7373, #4a2626); opacity: 0.6; }
-.toji-auth-visual-orb-3 { width: 16px; height: 16px; top: 42%; inset-inline-end: 22%; background: radial-gradient(circle at 35% 30%, #eeece7, #632626); }
+.toji-auth-visual-orb-1 { width: 26px; height: 26px; top: 14%; inset-inline-start: 18%; background: var(--card); }
+.toji-auth-visual-orb-2 { width: 46px; height: 46px; bottom: 20%; inset-inline-end: 12%; background: var(--card); opacity: 0.6; }
+.toji-auth-visual-orb-3 { width: 16px; height: 16px; top: 42%; inset-inline-end: 22%; background: var(--card); }
 
 .toji-auth-brand {
     position: absolute;
     top: 26px;
     inset-inline-start: 30px;
-    font-family: 'Caveat', cursive;
+    font-family: var(--font);
     font-size: 1.5rem;
     font-weight: 700;
-    color: #eeece7;
+    color: var(--fg);
     letter-spacing: 0.02em;
 }
-.toji-auth-brand .dot { color: #9c7373; }
+.toji-auth-brand .dot { color: var(--rose); }
 
-.toji-auth-visual-eyebrow { position: relative; margin: 0 0 6px; font-size: 0.82rem; color: #cfcac2; font-weight: 600; }
-.toji-auth-visual-title { position: relative; margin: 0 0 10px; font-size: 1.6rem; font-weight: 800; color: #f4f2ec; line-height: 1.25; }
-.toji-auth-visual-text { position: relative; margin: 0; font-size: 0.84rem; line-height: 1.6; color: rgba(238,236,231,0.65); }
+.toji-auth-visual-eyebrow { position: relative; margin: 0 0 6px; font-size: 0.82rem; color: var(--fg); font-weight: 600; }
+.toji-auth-visual-title { position: relative; margin: 0 0 10px; font-size: 1.6rem; font-weight: 800; color: var(--fg); line-height: 1.25; }
+.toji-auth-visual-text { position: relative; margin: 0; font-size: 0.84rem; line-height: 1.6; color: color-mix(in srgb, var(--fg) 65%, transparent); }
 
 /* بانل الفورم — نفس التصميم الغامق، مش متأثر بثيم الموقع الفاتح/الغامق عشان يفضل متسق */
 .toji-auth-panel {
     position: relative;
     padding: 30px 28px 26px;
     overflow-y: auto;
-    background: #131417;
+    background: var(--bg);
 }
 
 .toji-auth-close {
@@ -210,12 +207,12 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.04);
-    color: rgba(238,236,231,0.7);
+    border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    color: color-mix(in srgb, var(--fg) 70%, transparent);
     cursor: pointer;
 }
-.toji-auth-close:hover { border-color: #9c7373; color: #eeece7; }
+.toji-auth-close:hover { border-color: var(--accent); color: var(--fg); }
 .toji-auth-close svg { width: 16px; height: 16px; }
 
 .toji-auth-tabs {
@@ -223,8 +220,8 @@
     gap: 6px;
     padding: 4px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
     margin: 4px 0 20px;
     max-width: fit-content;
 }
@@ -233,14 +230,14 @@
     border: none;
     border-radius: 999px;
     background: transparent;
-    color: rgba(238,236,231,0.55);
+    color: color-mix(in srgb, var(--fg) 55%, transparent);
     font-family: inherit;
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
 }
-.toji-auth-tab.active { background: #632626; color: #f4f2ec; }
+.toji-auth-tab.active { background: var(--accent); color: var(--fg); }
 
 .toji-auth-error {
     min-height: 18px;
@@ -254,7 +251,7 @@
 /* الفورمات دي بتتكرر في صفحة الحساب نفسها (مش بس المودال) — لازم تتبع ثيم الموقع */
 .acc-panel .toji-auth-form input {
     padding: 11px 13px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     color: var(--text-main);
@@ -265,15 +262,15 @@
 }
 .acc-panel .toji-auth-form input:focus { border-color: var(--primary); }
 .acc-panel .toji-auth-submit {
-    background: var(--primary);
-    color: #000;
+    background: var(--accent);
+    color: #fff;
 }
 .toji-auth-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
     font-size: 0.76rem;
-    color: rgba(238,236,231,0.55);
+    color: color-mix(in srgb, var(--fg) 55%, transparent);
     font-weight: 600;
 }
 .toji-auth-input-wrap {
@@ -285,17 +282,17 @@
     width: 100%;
     padding: 13px 42px 13px 16px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.09);
-    background: rgba(255,255,255,0.045);
-    color: #f4f2ec;
+    border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    color: var(--fg);
     font-family: inherit;
     font-size: 0.88rem;
     outline: none;
     transition: border-color .2s ease, background .2s ease;
 }
 [dir="rtl"] .toji-auth-input-wrap input { padding: 13px 16px 13px 42px; }
-.toji-auth-input-wrap input:focus { border-color: #9c7373; background: rgba(255,255,255,0.07); }
-.toji-auth-input-wrap input::placeholder { color: rgba(238,236,231,0.28); }
+.toji-auth-input-wrap input:focus { border-color: var(--accent); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.toji-auth-input-wrap input::placeholder { color: color-mix(in srgb, var(--fg) 28%, transparent); }
 
 .toji-auth-check {
     position: absolute;
@@ -306,7 +303,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #2e7d5b;
+    background: var(--accent);
     color: #fff;
     opacity: 0;
     transform: scale(.6);
@@ -321,8 +318,8 @@
     padding: 13px;
     border: none;
     border-radius: 999px;
-    background: linear-gradient(135deg, #632626, #4a1c1c);
-    color: #f4f2ec;
+    background: var(--accent);
+    color: var(--fg);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 700;
@@ -338,7 +335,7 @@
     justify-content: center;
     gap: 6px;
     padding: 10px 18px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     color: var(--text-main);
@@ -358,14 +355,14 @@
     align-items: center;
     gap: 10px;
     margin: 18px 0 12px;
-    color: rgba(238,236,231,0.4);
+    color: color-mix(in srgb, var(--fg) 40%, transparent);
     font-size: 0.75rem;
 }
 .toji-auth-divider::before, .toji-auth-divider::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(255,255,255,0.08);
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 
 .toji-google-btn-slot { display: flex; justify-content: center; min-height: 44px; }
@@ -374,9 +371,9 @@
     margin: 16px 0 0;
     text-align: center;
     font-size: 0.8rem;
-    color: rgba(238,236,231,0.5);
+    color: color-mix(in srgb, var(--fg) 50%, transparent);
 }
-.toji-auth-switch a { color: #cbb98a; font-weight: 700; text-decoration: none; cursor: pointer; }
+.toji-auth-switch a { color: var(--rose); font-weight: 700; text-decoration: none; cursor: pointer; }
 .toji-auth-switch a:hover { text-decoration: underline; }
 
 /* ── toast ── */
@@ -428,7 +425,7 @@
     align-items: center;
     gap: 12px;
 }
-.acc-guest-card svg { width: 40px; height: 40px; color: var(--primary); }
+.acc-guest-card svg { width: 40px; height: 40px; color: var(--rose); }
 .acc-guest-card h3 { margin: 0; color: var(--text-main); }
 .acc-guest-card p { margin: 0 0 8px; color: var(--text-muted); font-size: 0.9rem; }
 .acc-guest-card .toji-auth-submit { width: auto; padding: 12px 28px; }
@@ -453,7 +450,7 @@
     font-size: 1.6rem;
     font-weight: 700;
     color: #fff;
-    background: linear-gradient(135deg, var(--primary), var(--mint));
+    background: var(--card);
 }
 .acc-avatar-edit {
     position: absolute;
@@ -465,8 +462,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: var(--primary);
-    color: #000;
+    background: var(--accent);
+    color: #fff;
     cursor: pointer;
     border: 2px solid var(--bg-base);
 }
@@ -475,7 +472,7 @@
 .acc-profile-info h3 { margin: 0 0 2px; color: var(--text-main); }
 .acc-profile-info p { margin: 0; color: var(--text-muted); font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
 
-.acc-username-link { display: inline-block; color: var(--primary) !important; font-weight: 700; text-decoration: none; margin-bottom: 4px; }
+.acc-username-link { display: inline-block; color: var(--rose) !important; font-weight: 700; text-decoration: none; margin-bottom: 4px; }
 .acc-username-link:hover { text-decoration: underline; }
 .acc-bio { margin: 4px 0 8px !important; color: var(--text-main) !important; line-height: 1.5; }
 .acc-follow-counts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem !important; color: var(--text-muted); }
@@ -487,7 +484,7 @@
     align-items: center;
     gap: 2px;
     padding: 8px 14px;
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     flex-shrink: 0;
@@ -508,11 +505,11 @@
 .acc-points-badge {
     text-align: center;
     padding: 10px 18px;
-    border-radius: 14px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
 }
-.acc-points-badge span { display: block; font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+.acc-points-badge span { display: block; font-size: 1.4rem; font-weight: 800; color: var(--rose); }
 .acc-points-badge small { color: var(--text-muted); font-size: 0.72rem; }
 
 .acc-grid {
@@ -532,7 +529,7 @@
     color: var(--text-main);
     font-size: 0.95rem;
 }
-.acc-panel h4 svg { width: 16px; height: 16px; color: var(--primary); }
+.acc-panel h4 svg { width: 16px; height: 16px; color: var(--rose); }
 .acc-panel .toji-auth-form { gap: 10px; }
 .acc-panel .toji-auth-submit { padding: 10px; font-size: 0.85rem; }
 
@@ -545,17 +542,17 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     font-size: 0.8rem;
 }
-.acc-code-item code { color: var(--primary); font-weight: 700; }
+.acc-code-item code { color: var(--rose); font-weight: 700; }
 .acc-code-item.is-used { opacity: 0.5; }
 .acc-code-item small { color: var(--text-muted); }
 
 .acc-empty { color: var(--text-muted); font-size: 0.85rem; padding: 10px 0; }
-.acc-empty a { color: var(--primary); }
+.acc-empty a { color: var(--rose); }
 
 /* سجل حركة النقط */
 .acc-history-toggle { margin-top: 14px; }
@@ -579,8 +576,8 @@
     font-size: 0.8rem;
 }
 .acc-history-amount { font-weight: 800; min-width: 40px; }
-.acc-history-amount.is-positive { color: #4caf7d; }
-.acc-history-amount.is-negative { color: #ff6b6b; }
+.acc-history-amount.is-positive { color: var(--rose); }
+.acc-history-amount.is-negative { color: var(--rose); }
 .acc-history-reason { flex: 1; color: var(--text-main); }
 .acc-history-date { color: var(--text-muted); white-space: nowrap; }
 
@@ -597,7 +594,7 @@
     transition: background 0.15s ease, border-color 0.15s ease;
 }
 .acc-mood-btn:hover { background: var(--glass-strong); }
-.acc-mood-btn.active { background: var(--primary); border-color: var(--primary); color: #000; }
+.acc-mood-btn.active { background: var(--accent); border-color: var(--primary); color: #fff; }
 
 /* منطقة خطر — حذف الحساب */
 .acc-danger-zone { border-color: rgba(255, 107, 107, 0.3); }
@@ -606,7 +603,7 @@
 .acc-delete-btn {
     margin-top: 10px;
     padding: 10px 20px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid rgba(255, 107, 107, 0.4);
     background: rgba(255, 107, 107, 0.08);
     color: #ff6b6b;
@@ -616,7 +613,7 @@
     transition: background 0.15s ease;
 }
 .acc-delete-btn:hover { background: rgba(255, 107, 107, 0.18); }
-.acc-delete-confirm { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(255, 107, 107, 0.06); }
+.acc-delete-confirm { margin-top: 12px; padding: 12px; border-radius: 16px; background: rgba(255, 107, 107, 0.06); }
 .acc-delete-confirm p { margin: 0 0 10px; color: var(--text-main); font-size: 0.85rem; font-weight: 600; }
 .acc-delete-actions { display: flex; gap: 10px; }
 .acc-delete-btn-confirm { margin-top: 0; }
@@ -628,7 +625,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 12px 14px;
-    border-radius: 10px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
 }
@@ -640,7 +637,7 @@
 .acc-list-meta small { color: var(--text-muted); font-size: 0.7rem; }
 
 .acc-chat-summary { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.acc-chat-summary-stat span { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.acc-chat-summary-stat span { font-size: 1.5rem; font-weight: 800; color: var(--rose); }
 .acc-chat-summary-stat small { margin-inline-start: 6px; color: var(--text-muted); font-size: 0.78rem; }
 .acc-chat-last {
     margin: 0;
@@ -648,7 +645,7 @@
     font-size: 0.82rem;
     line-height: 1.5;
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     width: 100%;
@@ -668,7 +665,7 @@
 }
 .acc-center-form input, .acc-center-form textarea, .acc-center-form select {
     padding: 11px 13px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     color: var(--text-main);
@@ -691,13 +688,13 @@
     max-width: 780px;
     margin: 0 auto 16px;
     padding: 12px 16px;
-    border-radius: 12px;
+    border-radius: 16px;
     font-size: 0.85rem;
     line-height: 1.5;
 }
 .acc-welcome-banner {
-    background: linear-gradient(135deg, rgba(99,38,38,0.14), rgba(156,115,115,0.1));
-    border: 1px solid rgba(156,115,115,0.3);
+    background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     color: var(--text-main);
 }
 .acc-broadcast-banner {
@@ -717,12 +714,12 @@
 .acc-welcome-banner button:hover, .acc-broadcast-banner button:hover { color: var(--text-main); }
 
 /* ── تابات المتابعة/الرسايل ── */
-.acc-follow-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 10px; background: var(--glass-bg); border: 1px solid var(--glass-border); margin-bottom: 14px; }
+.acc-follow-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); margin-bottom: 14px; }
 .acc-follow-tab {
     flex: 1;
     padding: 7px 8px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     background: transparent;
     color: var(--text-muted);
     font-family: inherit;
@@ -731,9 +728,9 @@
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
 }
-.acc-follow-tab.active { background: var(--primary); color: #000; }
+.acc-follow-tab.active { background: var(--accent); color: #fff; }
 .acc-list-item { position: relative; }
-.acc-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; align-self: center; }
+.acc-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; align-self: center; }
 
 /* ── إهداء نقط ── */
 .acc-gift-box { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
@@ -756,7 +753,7 @@
     border-radius: 8px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    color: var(--primary);
+    color: var(--rose);
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 0.05em;
@@ -781,9 +778,9 @@
     max-height: 70vh;
     display: flex;
     flex-direction: column;
-    background: var(--bg-soft, #18191c);
+    background: var(--bg-soft, var(--bg));
     border: 1px solid var(--glass-border);
-    border-radius: 20px 20px 0 0;
+    border-radius: 24px 24px 0 0;
     box-shadow: 0 -20px 50px rgba(0,0,0,0.4);
 }
 .acc-dm-header {
@@ -797,9 +794,9 @@
 }
 .acc-dm-header button { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; }
 .acc-dm-messages { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 200px; }
-.acc-dm-msg { max-width: 75%; padding: 9px 13px; border-radius: 14px; font-size: 0.85rem; line-height: 1.5; }
-.acc-dm-msg.is-mine { align-self: flex-end; background: var(--primary); color: #000; border-bottom-right-radius: 4px; }
-.acc-dm-msg.is-theirs { align-self: flex-start; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-main); border-bottom-left-radius: 4px; }
+.acc-dm-msg { max-width: 75%; padding: 9px 13px; border-radius: 16px; font-size: 0.85rem; line-height: 1.5; }
+.acc-dm-msg.is-mine { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 8px; }
+.acc-dm-msg.is-theirs { align-self: flex-start; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-main); border-bottom-left-radius: 8px; }
 .acc-dm-input-row { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--glass-border); }
 .acc-dm-input-row input {
     flex: 1;
@@ -816,8 +813,8 @@
     padding: 10px 18px;
     border-radius: 999px;
     border: none;
-    background: var(--primary);
-    color: #000;
+    background: var(--accent);
+    color: #fff;
     font-weight: 700;
     font-size: 0.85rem;
     cursor: pointer;
@@ -835,9 +832,9 @@
 .acc-notes-counter { font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .acc-notes-paper {
     margin-top: 12px;
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 4px;
-    background: linear-gradient(180deg, rgba(203,185,138,0.06), transparent 40%), var(--glass-bg);
+    background: var(--card);
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
 }
@@ -847,15 +844,8 @@
     min-height: 140px;
     padding: 16px 18px;
     border: none;
-    border-radius: 12px;
-    background:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 30px,
-            var(--glass-border) 31px,
-            transparent 32px
-        );
+    border-radius: 16px;
+    background: var(--card);
     background-color: transparent;
     color: var(--text-main);
     font-family: inherit;
@@ -882,7 +872,7 @@
     justify-content: space-between;
     gap: 14px;
     padding: 12px 14px;
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     flex-wrap: wrap;
@@ -890,8 +880,8 @@
 .acc-quest-info { flex: 1; min-width: 180px; }
 .acc-quest-title { margin: 0 0 8px; color: var(--text-main); font-size: 0.86rem; font-weight: 700; }
 .acc-quest-sub { margin: 6px 0 0; color: var(--text-muted); font-size: 0.76rem; }
-.acc-quest-progress-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-.acc-quest-progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--mint)); transition: width 0.3s ease; }
+.acc-quest-progress-bar { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; }
+.acc-quest-progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
 .acc-quest-row button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ── هيدر البروفايل — شكل زي انستجرام ── */
@@ -916,7 +906,7 @@
 }
 .acc-ig-stat strong { color: var(--text-main); font-size: 1rem; }
 .acc-ig-stat span { color: var(--text-muted); font-size: 0.7rem; }
-a.acc-ig-stat:hover strong { color: var(--primary); }
+a.acc-ig-stat:hover strong { color: var(--rose); }
 
 .acc-badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
 .acc-badge-chip {
@@ -971,19 +961,19 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
 .acc-song-remove {
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    color: #ff6b6b;
+    color: var(--rose);
     border-radius: 8px;
     cursor: pointer;
 }
-.acc-song-remove:hover { background: rgba(255,107,107,0.1); }
+.acc-song-remove:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
 /* ── تخصيص البروفايل: غلاف، لون، تصنيف ── */
 .acc-cover-preview {
     position: relative;
     height: 140px;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--glass-bg), var(--glass-strong));
+    background: var(--card);
     border: 1px solid var(--glass-border);
     display: flex;
     align-items: flex-end;
@@ -997,7 +987,7 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
 /* ── غلاف/تاج/لون على البروفايل نفسه (account.html + profile.html) ── */
 .acc-profile-cover {
     height: 140px;
-    border-radius: 20px 20px 0 0;
+    border-radius: 24px 24px 0 0;
     margin: -1px -1px 0;
     background-size: cover;
     background-position: center;
@@ -1021,7 +1011,7 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     align-items: center;
     gap: 6px;
     padding: 8px 12px;
-    border-radius: 10px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px dashed var(--glass-border);
     font-size: 0.8rem;
@@ -1037,7 +1027,7 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     align-items: center;
     gap: 4px;
     padding: 14px 10px;
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     text-decoration: none;
@@ -1049,8 +1039,8 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     width: 44px; height: 44px;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: var(--primary);
-    color: #000;
+    background: var(--accent);
+    color: #fff;
     font-weight: 800;
     overflow: hidden;
 }
@@ -1085,7 +1075,7 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     border: 2px dashed var(--glass-border);
     display: flex; align-items: center; justify-content: center;
     font-size: 1.3rem;
-    color: var(--primary);
+    color: var(--rose);
 }
 .acc-story-ring {
     width: 52px; height: 52px;
@@ -1093,8 +1083,8 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     border: 2px solid var(--primary);
     padding: 2px;
     display: flex; align-items: center; justify-content: center;
-    background: var(--primary);
-    color: #000;
+    background: var(--accent);
+    color: #fff;
     font-weight: 800;
     overflow: hidden;
 }
@@ -1106,27 +1096,27 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: #000;
+    background: var(--bg);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 .acc-story-viewer[hidden] { display: none; }
-.acc-story-viewer-bar { position: absolute; top: 12px; left: 12px; right: 12px; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.25); }
-.acc-story-viewer-progress { height: 100%; background: #fff; border-radius: 999px; transition: width 0.2s ease; }
+.acc-story-viewer-bar { position: absolute; top: 12px; left: 12px; right: 12px; height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 25%, transparent); }
+.acc-story-viewer-progress { height: 100%; background: var(--bg); border-radius: 999px; transition: width 0.2s ease; }
 .acc-story-viewer-close {
     position: absolute;
     top: 20px; inset-inline-end: 20px;
     width: 36px; height: 36px;
     border-radius: 50%;
     border: none;
-    background: rgba(255,255,255,0.15);
+    background: color-mix(in srgb, var(--fg) 15%, transparent);
     color: #fff;
     font-size: 1rem;
     cursor: pointer;
 }
 .acc-story-viewer-content { max-width: 420px; max-height: 80vh; text-align: center; color: #fff; padding: 20px; }
-.acc-story-viewer-content img { max-width: 100%; max-height: 80vh; border-radius: 12px; }
+.acc-story-viewer-content img { max-width: 100%; max-height: 80vh; border-radius: 16px; }
 .acc-story-viewer-nav {
     position: absolute;
     top: 50%;
@@ -1134,7 +1124,7 @@ a.acc-ig-stat:hover strong { color: var(--primary); }
     width: 44px; height: 44px;
     border-radius: 50%;
     border: none;
-    background: rgba(255,255,255,0.1);
+    background: color-mix(in srgb, var(--fg) 10%, transparent);
     color: #fff;
     font-size: 1.5rem;
     cursor: pointer;

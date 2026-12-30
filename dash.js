@@ -13,17 +13,20 @@ const names=panels.map(p=>{const c=p.querySelector('.panel-summary').cloneNode(t
 panels.forEach((p,i)=>{const s=p.querySelector('.panel-summary-icon');if(s)s.innerHTML=icon(ICONS[i]||'square')});
 const rail=document.createElement('nav'),home=document.createElement('div'),stage=document.createElement('div');rail.className='rail glass';home.id='dHome';stage.id='dStage';
 stage.append(...panels);ws.prepend(home,stage);
-const tile=i=>`<button type="button" class="tile" data-p="${i}">${icon(ICONS[i]||'square')}<span>${names[i]}</span></button>`;
-const group=c=>`<h2 class="dh">${c[0]}</h2><div class="tiles">${c[2].filter(i=>panels[i]).map(tile).join('')}</div>`;
+const row=i=>panels[i]?`<button type="button" class="row-d" data-p="${i}">${icon(ICONS[i]||'square')}<span>${names[i]}</span></button>`:'';
+const box=c=>`<section class="box"><h3>${c[0]}</h3>${c[2].map(row).join('')}</section>`;
+const KPI=[['عروض الأسعار','QuoteAPI',21],['الحجوزات','BookingAPI',22],['دفتر الزوار','GuestbookAPI',15],['المقالات','BlogAPI',18],['المشاريع','ProjectsAPI',12],['الأغاني','SongsAPI',13]];
+const num={};const count=async k=>{try{const r=await window.TojiAPI[k[1]].getAll();num[k[1]]=Array.isArray(r.data)?r.data.length:'—'}catch{num[k[1]]='—'}const el=home.querySelector(`[data-k=${k[1]}]`);if(el)el.textContent=num[k[1]]};
 const acts=[...shell.querySelectorAll('.topbar .actions button,.topbar .actions a')];
-const label=a=>a.textContent.replace(EMO,'').replace('↺','').trim()||a.title||FALL[a.id]||(a.id=='resetBtn'?'استرجاع':'خروج');
+const label=a=>a.id=='resetBtn'?'استرجاع':FALL[a.id]||a.title||'خروج';
 acts.forEach(a=>{if(!a.textContent.trim())a.textContent=label(a)});
 const view=c=>{stage.querySelectorAll('.panel').forEach(p=>p.hidden=true);home.hidden=false;
-home.innerHTML='<input id="dFind" placeholder="ابحث في اللوحة (Ctrl + K)">'+(c<0?`<h2 class="dh">اختصارات</h2><div class="tiles">${acts.map((a,i)=>`<button type="button" class="tile" data-a="${i}">${icon('zap')}<span>${label(a)}</span></button>`).join('')}</div>`+CATS.map(group).join(''):group(CATS[c]));
+const hero=`<section class="box hero-d"><h2>أهلاً يا TOJI</h2><p>${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}</p>${[[12,'إدارة المشاريع'],[18,'كتابة مقال'],[16,'تعديل الأسعار'],[0,'بياناتي'],[23,'التحليلات']].map(x=>`<button type="button" data-p="${x[0]}">${x[1]}</button>`).join('')}</section>`;
+home.innerHTML='<input id="dFind" placeholder="ابحث في اللوحة (Ctrl + K)"><div class="bento">'+(c<0?hero+KPI.map(k=>`<button type="button" class="box kpi" data-p="${k[2]}">${icon(ICONS[k[2]])}<strong data-k="${k[1]}">${num[k[1]]??'…'}</strong><span>${k[0]}</span></button>`).join('')+CATS.map(box).join(''):box(CATS[c]))+'</div>';
 [...rail.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('on',i==c+1));
-home.querySelector('#dFind').oninput=e=>home.querySelectorAll('.tile').forEach(t=>t.hidden=!t.textContent.toLowerCase().includes(e.target.value.toLowerCase()));draw()};
+home.querySelector('#dFind').oninput=e=>home.querySelectorAll('.row-d').forEach(t=>t.hidden=!t.textContent.toLowerCase().includes(e.target.value.toLowerCase()));draw();if(c<0)KPI.forEach(k=>num[k[1]]===undefined&&count(k))};
 const open=i=>{home.hidden=true;panels.forEach((p,n)=>p.hidden=n!=i);const p=panels[i];if(!(p.open||p.classList.contains('open')))p.querySelector('.panel-summary').click();scrollTo(0,0)};
-home.onclick=e=>{const t=e.target.closest('.tile');if(!t)return;t.dataset.p!=null?open(+t.dataset.p):acts[+t.dataset.a].click()};
+home.onclick=e=>{const t=e.target.closest('[data-p]');if(t)open(+t.dataset.p)};
 rail.innerHTML='<b>TOJI STUDIO</b>'+[['الرئيسية','layout-dashboard'],...CATS].map(c=>`<button type="button">${icon(c[1])}${c[0]}</button>`).join('');
 [...rail.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>view(i-1));shell.prepend(rail);view(-1);
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code=='KeyK'){e.preventDefault();e.stopImmediatePropagation();view(-1);document.getElementById('dFind').focus()}},true)}

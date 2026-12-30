@@ -1,5 +1,5 @@
 (()=>{const EMO=/[\p{Extended_Pictographic}\uFE0F\u200D]/gu;
-const SEL='button *,a *,.panel-summary-sub,button,summary,summary *,h1,h2,h3,h4,label,a,.panel-group-header *,.panel-summary-icon,.auth-card *,[class*=toast],[class*=toast] *';
+const SEL='.server-status,.server-status *,button *,a *,.panel-summary-sub,button,summary,summary *,h1,h2,h3,h4,label,a,.panel-group-header *,.panel-summary-icon,.auth-card *,[class*=toast],[class*=toast] *';
 const FALL={saveServerBtn:'حفظ',pullServerBtn:'مزامنة',togglePreviewBtn:'معاينة'};
 const icon=n=>`<i data-lucide="${n}"></i>`;
 const clean=()=>{document.querySelectorAll(SEL).forEach(el=>{let hit=false;el.childNodes.forEach(t=>{if(t.nodeType==3&&/\p{Extended_Pictographic}/u.test(t.data)){t.data=t.data.replace(EMO,'').replace(/^\s+/,'');hit=true}});

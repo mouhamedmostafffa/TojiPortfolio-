@@ -1862,6 +1862,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const presetTokens = {
+        burgundy: () => ({ primary: '#f3d9de', accent: '#e08a9b', mint: '#c2556b', glow: 'rgba(138, 33, 55, 0.3)' }),
         neon: () => ({
             primary: designConfig.primaryColor || '#36d6ff',
             accent: designConfig.accentColor || '#ff7a3d',
@@ -1878,6 +1879,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ✅ نسخة فاتحة من كل الثيمات — ألوان أغمق وأعلى تباين تصلح فوق خلفية فاتحة
     const presetTokensLight = {
+        burgundy: () => ({ primary: '#6d1428', accent: '#7a1f32', mint: '#8a2137', glow: 'rgba(138, 33, 55, 0.3)' }),
         neon:     () => ({ primary: '#0077b6', accent: '#d85f2a', mint: '#07845d', glow: 'rgba(0, 119, 182, 0.18)' }),
         midnight: () => ({ primary: '#0369a1', accent: '#7c3aed', mint: '#047857', glow: 'rgba(3, 105, 161, 0.16)' }),
         emerald:  () => ({ primary: '#047857', accent: '#b45309', mint: '#0369a1', glow: 'rgba(4, 120, 87, 0.16)' }),
@@ -1888,6 +1890,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const accentTokens = {
+        burgundy: () => ({ primary: '#f3d9de', accent: '#e08a9b', mint: '#c2556b', glow: 'rgba(138, 33, 55, 0.3)' }),
         orange: { primary: '#ff7a3d', accent: '#39d0ff', glow: 'rgba(255, 122, 61, 0.28)' },
         green: { primary: '#5ee2a0', accent: '#ff7a3d', glow: 'rgba(94, 226, 160, 0.28)' },
         violet: { primary: '#a78bfa', accent: '#39d0ff', glow: 'rgba(167, 139, 250, 0.28)' },
@@ -1896,6 +1899,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ✅ نفس الفكرة للـ accent swatches — نسخة أغمق تصلح فوق خلفية فاتحة
     const accentTokensLight = {
+        burgundy: () => ({ primary: '#6d1428', accent: '#7a1f32', mint: '#8a2137', glow: 'rgba(138, 33, 55, 0.3)' }),
         orange: { primary: '#c2410c', accent: '#0369a1', glow: 'rgba(194, 65, 12, 0.16)' },
         green:  { primary: '#047857', accent: '#c2410c', glow: 'rgba(4, 120, 87, 0.16)' },
         violet: { primary: '#6d28d9', accent: '#0369a1', glow: 'rgba(109, 40, 217, 0.16)' },
@@ -1940,7 +1944,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function setThemePreset(preset) {
-        const presets = ['neon', 'midnight', 'emerald', 'sunset', 'aurora', 'royal', 'graphite'];
+        const presets = ['neon', 'midnight', 'emerald', 'sunset', 'aurora', 'royal', 'graphite', 'burgundy'];
         const safePreset = presets.includes(preset) ? preset : 'graphite';
 
         presets.forEach((name) => {
